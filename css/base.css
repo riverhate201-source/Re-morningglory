@@ -1,0 +1,856 @@
+@charset "utf-8";
+
+/* =========================================================
+   base.css
+   모든 페이지가 같이 쓰는 스타일 (헤더, 푸터처럼 고정되는 것)
+   불러오는 순서: reset.css → base.css → style.css
+
+   1. 변수 / 공통 (버튼, 배경 사진, 등장 효과)
+   2. 헤더 (GNB, 햄버거, 전체 메뉴, 아코디언)
+   3. 서브 페이지 공통 (헤더 장바구니, 타이틀, 브레드크럼)
+   4. 푸터
+   5. 스펙 보기 (개발용)
+   6. 공통 반응형
+   7. 동작 줄이기
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. 변수 / 공통
+   --------------------------------------------------------- */
+:root {
+    /* 브랜드 컬러 */
+    --pri: #1B365D;
+    /* Primary */
+    --sec: #F5F3EC;
+    /* Secondary */
+    --pt: #8CA5DD;
+    /* Point */
+    --sale: #B9514E;
+    /* 할인율, 장바구니 개수 */
+
+    /* 화면 컬러 */
+    --bg: #ffffff;
+    --bg2: var(--sec);
+    --ph: #E7EBF6;
+    /* 이미지 자리(회색 박스) */
+    --ink: var(--pri);
+    --mute: #5A6B86;
+    --line: var(--pt);
+    --guide: rgba(140, 165, 221, .28);
+
+    /* 레이아웃: 1920 프레임 / 콘텐츠 1440 / 마진 240 */
+    --w: 1920px;
+    --gut: clamp(20px, calc(21.43vw - 171.4px), 240px);
+    /* 좌우 마진 */
+    --pad: clamp(72px, 9vw, 120px);
+    /* 섹션 상하 패딩 (모두 동일) */
+    --hd: 72px;
+    /* 헤더 높이 */
+}
+
+html {
+    scroll-padding-top: var(--hd);
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+}
+
+
+/* Lenis가 켜지면 브라우저 기본 부드러운 스크롤은 끔 (둘이 겹치면 버벅임) */
+html.lenis {
+    scroll-behavior: auto;
+}
+
+body {
+    background: var(--bg);
+    color: #333;
+    font: 16px/1.6 "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    word-break: keep-all;
+}
+
+/* 콘텐츠 폭 1440 + 좌우 마진 */
+.wrap {
+    max-width: var(--w);
+    margin: 0 auto;
+    padding-inline: var(--gut);
+}
+
+/* 섹션: 위아래 패딩 동일 */
+.sec {
+    position: relative;
+    padding-block: var(--pad);
+}
+
+.sec.alt {
+    background: var(--bg2);
+}
+
+.sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.sec-head p {
+    max-width: 46ch;
+    color: var(--mute);
+}
+
+h2 {
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.25;
+    letter-spacing: -.02em;
+}
+
+/* 소제목: h3 대신 쓰는 클래스 (h2 아래로는 제목 태그를 쓰지 않음) */
+.tit {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -.01em;
+}
+
+.cap {
+    font-size: 12px;
+    color: var(--mute);
+}
+
+/* 버튼: 크기 고정 (텍스트가 길 때만 늘어남) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 152px;
+    height: 48px;
+    padding: 0 24px;
+    border: 1.5px solid var(--ink);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.btn.sm {
+    min-width: 104px;
+    height: 40px;
+    padding: 0 16px;
+    font-size: 13px;
+}
+
+.btn.fill {
+    background: var(--pri);
+    border-color: var(--pri);
+    color: #fff;
+}
+
+/* 버튼 호버: 파란색(Primary)으로 */
+.btn {
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.btn:hover,
+.btn.wh:hover,
+.util .btn:hover {
+    background: var(--pri);
+    border-color: var(--pri);
+    color: #fff;
+}
+
+/* 이미 네이비인 버튼은 Point로
+   (어두운 배경 위 버튼의 호버는 style.css 각 섹션에) */
+.btn.fill:hover {
+    background: var(--pt);
+    border-color: var(--pt);
+    color: var(--pri);
+}
+
+/* 배경 사진 (cover로 꽉 채움) */
+.bgimg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.bg-mv01 {
+    background-image: url(../images/mainvisual01.jpg);
+}
+
+.bg-mv02 {
+    background-image: url(../images/mainvisual02.jpg);
+}
+
+.bg-mv03 {
+    background-image: url(../images/mainvisual03.jpg);
+}
+
+.bg-dokdo {
+    background-image: url(../images/dokdo_bg.jpg);
+}
+
+/* 이미지 자리 (회색 박스, 사진이 생기면 교체) */
+.ph {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    overflow: hidden;
+    background: var(--ph);
+    border: 1.5px dashed var(--line);
+    color: var(--mute);
+    font-size: 13px;
+    text-align: center;
+}
+
+.ph::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top right, transparent calc(50% - .75px), var(--line) 50%, transparent calc(50% + .75px));
+    opacity: .35;
+    pointer-events: none;
+}
+
+.ph span {
+    position: relative;
+    z-index: 1;
+    padding: 2px 8px;
+    background: var(--bg);
+    border-radius: 2px;
+}
+
+/* 스르륵 올라오는 효과 (JS가 .rv / .in 클래스를 붙임) */
+.js .rv {
+    opacity: 0;
+    transform: translateY(48px);
+    transition: opacity .9s ease, transform 1s cubic-bezier(.22, 1, .36, 1);
+}
+
+.js .rv.in {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* ---------------------------------------------------------
+   2. 헤더 (GNB, 햄버거, 전체 메뉴, 아코디언)
+   --------------------------------------------------------- */
+/* 스크롤 전: 투명 + 흰 글씨 + 하단 1px */
+.header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--hd);
+    background: transparent;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, .45);
+    transition: background .3s, color .3s, border-color .3s;
+}
+
+/* 스크롤 후: 흰 배경 + 네이비 글씨 + 보더 #ddd */
+.header.solid {
+    background: var(--bg);
+    color: var(--ink);
+    border-bottom-color: #ddd;
+}
+
+.header .in {
+    height: var(--hd);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* 로고 (h1): 스크롤 전 흰색 / 스크롤 후 검정 */
+.header .logo,
+.header .logo a {
+    display: block;
+    line-height: 0;
+}
+
+.header .logo {
+    flex-shrink: 0;
+    /* 헤더가 좁아져도 로고 칸은 줄이지 않기 */
+}
+
+.logo img {
+    height: 32px;
+    width: auto;
+    max-width: none;
+    /* reset.css의 max-width:100% 때문에 가로만 줄어드는 것 방지 */
+}
+
+.header .logo-b {
+    display: none;
+}
+
+.header.solid .logo-w {
+    display: none;
+}
+
+.header.solid .logo-b {
+    display: block;
+}
+
+/* GNB: 대메뉴를 같은 폭의 칸으로 나눠 하위 메뉴끼리 안 부딪힘 */
+
+.gnb {
+    min-width: 0;
+    /* 헤더가 빠듯하면 GNB 영역이 줄어들 수 있게 (기본값은 내용 폭 아래로 못 줄어듦) */
+}
+
+.gnb>ul {
+    display: flex;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gnb>ul>li {
+    position: relative;
+    width: clamp(104px, 9vw, 160px);
+    min-width: 96px;
+    /* 헤더가 빠듯하면 칸이 96px까지 줄어들어 오른쪽 버튼이 밀려나지 않게 */
+    height: var(--hd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* 대메뉴: 호버한 칸 아래에 Point 막대 */
+.gnb>ul>li>a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.gnb>ul>li>a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 24px;
+    height: 3px;
+    background: var(--pt);
+    transform: translateX(-50%) scaleX(0);
+    transition: transform .3s cubic-bezier(.65, 0, .35, 1);
+}
+
+.gnb>ul>li:hover>a::after,
+.gnb>ul>li:focus-within>a::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* 하위 메뉴 */
+.gnb .sub {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    padding: 16px 8px 0;
+    text-align: center;
+    font-weight: 400;
+    color: inherit;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s, visibility .2s;
+}
+
+.gnb .sub a {
+    display: block;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 20px;
+    transition: background .2s, color .2s, opacity .2s;
+}
+
+/* 보고 있는 칸의 하위 메뉴만 또렷하게, 나머지 칸은 흐리게 */
+.gnb:hover .sub a {
+    opacity: .55;
+}
+
+.gnb>ul>li:hover .sub a,
+.gnb>ul>li:focus-within .sub a {
+    opacity: 1;
+}
+
+/* 하위 메뉴 하나에 호버: 배경 칩 */
+.gnb .sub a:hover,
+.gnb .sub a:focus-visible {
+    background: rgba(255, 255, 255, .16);
+}
+
+.header.solid .gnb .sub a:hover,
+.header.solid .gnb .sub a:focus-visible {
+    background: var(--sec);
+    color: var(--pri);
+}
+
+.header:not(.solid) .gnb .sub {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
+}
+
+/* 하위 메뉴 뒤 배경 패널
+   nav에 position이 없어서 헤더 기준으로 화면 전체 폭에 깔림
+   top: 0부터 시작해서 대메뉴 줄까지 같은 색으로 이어짐
+   z-index: -1 → 헤더 배경보다는 위, 로고·메뉴 글자보다는 아래 */
+.gnb .mbg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: -1;
+    height: calc(var(--hd) + 320px);
+    /* 스크롤 전: 투명 배경 + 네이비 그라데이션 */
+    background: linear-gradient(to bottom,
+            rgba(10, 20, 38, .82) 0,
+            rgba(10, 20, 38, .72) 72px,
+            rgba(10, 20, 38, .6) 70%,
+            rgba(10, 20, 38, 0) 100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s, visibility .2s;
+}
+
+/* 스크롤 후: 흰 패널 */
+.header.solid .gnb .mbg {
+    height: calc(var(--hd) + 280px);
+    background: var(--bg);
+    border-bottom: 1px solid #ddd;
+}
+
+/* 대메뉴 어디든 호버/포커스하면 전체 하위 메뉴 + 패널 표시 */
+.gnb:hover .sub,
+.gnb:focus-within .sub,
+.gnb:hover .mbg,
+.gnb:focus-within .mbg {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 메뉴를 클릭한 직후: 마우스가 메뉴 밖으로 나갈 때까지 닫아둠 (JS가 .closing을 붙임)
+   위의 :hover / :focus-within 규칙보다 뒤에 있어야 이김 */
+.gnb.closing .sub,
+.gnb.closing .mbg {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 헤더 오른쪽 */
+.util {
+    display: flex;
+    flex-shrink: 0;
+    /* 오른쪽 버튼 묶음은 줄이지 않기 */
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.util .lang {
+    white-space: nowrap;
+}
+
+.util .btn {
+    border-color: currentColor;
+}
+
+.btn.wh {
+    background: var(--pt);
+    border-color: var(--pt);
+    color: var(--pri);
+}
+
+/* 햄버거 (1280px 이하에서 보임) */
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 6px;
+    width: 40px;
+    height: 40px;
+}
+
+.burger i {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    transition: transform .25s, opacity .25s;
+}
+
+/* 열리면 세 줄이 움직이며 X로 */
+.menu-on .burger i:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-on .burger i:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-on .burger i:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.burger:focus-visible {
+    outline: 2px solid var(--pt);
+    outline-offset: 2px;
+}
+
+/* 드로어 (오른쪽에서 열리는 메뉴) */
+.drawer {
+    position: fixed;
+    top: var(--hd);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 49;
+    padding: 24px var(--gut) 48px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(-16px);
+    visibility: hidden;
+    transition: opacity .3s, transform .3s, visibility .3s;
+}
+
+/* 열림: 헤더 아래 화면 전체를 덮으며 살짝 내려옴 */
+.menu-on .drawer {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+}
+
+/* 메뉴가 열리면 뒤 페이지 스크롤 막기 (스크롤바도 사라짐) */
+.menu-on {
+    overflow: hidden;
+}
+
+.drawer .btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.drawer .lang {
+    margin-top: 20px;
+}
+
+/* 아코디언 */
+.acc details {
+    border-bottom: 1px solid var(--line);
+}
+
+.acc summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    font-size: 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.acc summary::-webkit-details-marker {
+    display: none;
+}
+
+.acc summary svg {
+    width: 20px;
+    height: 20px;
+    transition: transform .3s;
+}
+
+/* 열리면 chevron-down이 위로 뒤집힘 */
+.acc details.is-open>summary svg {
+    transform: rotate(180deg);
+}
+
+.acc li a {
+    display: block;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 16px;
+    color: var(--mute);
+    transition: background .2s, color .2s;
+}
+
+/* 하위 메뉴 호버: 배경 칩 + 진한 글자 + 살짝 오른쪽으로 */
+.acc li a:hover,
+.acc li a:focus-visible,
+.acc li a:active {
+    background: var(--sec);
+    color: var(--pri);
+}
+
+/* 마지막 항목 아래 여백은 링크 바깥(li)에 줘서, 호버 칩이 길어지지 않게 */
+.acc li:last-child {
+    padding-bottom: 12px;
+}
+
+
+/* ---------------------------------------------------------
+   3. 서브 페이지 공통 (shop, order)
+   body에 .sub-page 클래스가 있는 페이지
+   --------------------------------------------------------- */
+/* 서브 페이지: 처음부터 흰 헤더 (JS에서 .solid 고정) + 헤더 높이만큼 내림 */
+.sub-page main {
+    padding-top: var(--hd);
+}
+
+/* 헤더 장바구니 버튼 (shop, order) */
+.cart-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 40px;
+    height: 40px;
+}
+
+.cart-btn svg {
+    width: 24px;
+    /* 햄버거 줄 폭(24px)과 맞춤 */
+    height: 24px;
+    margin-right: -2px;
+    /* Lucide 아이콘은 그림 둘레에 2px 여백이 있어서 그만큼 당김 */
+}
+
+.cart-btn .num {
+    position: absolute;
+    top: 0;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: 10px;
+    background: var(--sale);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+.cart-btn .num:empty,
+.cart-btn .num[data-zero] {
+    display: none;
+}
+
+/* 페이지 타이틀: 위아래 패딩 동일 */
+.sub-top {
+    padding-block: 64px;
+    background: var(--bg2);
+}
+
+.loc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--mute);
+}
+
+.loc svg {
+    width: 14px;
+    height: 14px;
+}
+
+.sub-top .desc {
+    margin-top: 8px;
+    color: var(--mute);
+}
+
+
+/* ---------------------------------------------------------
+   4. 푸터
+   --------------------------------------------------------- */
+.footer {
+    position: relative;
+    padding-block: var(--pad);
+    background: var(--pri);
+    color: #fff;
+}
+
+.footer .cols {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+    font-size: 13px;
+    color: #C7D2EC;
+}
+
+.footer .logo {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+
+/* ---------------------------------------------------------
+   5. 스펙 보기 (개발용: 패딩 가이드 + 12칼럼)
+   배포할 때는 이 블록과 index.html의 .tog 버튼을 지우면 됨
+   --------------------------------------------------------- */
+.spec {
+    display: none;
+}
+
+body.spec-on .sec,
+body.spec-on .footer {
+    outline: 1px dashed var(--pri);
+    outline-offset: -1px;
+}
+
+body.spec-on .sec::before,
+body.spec-on .sec::after,
+body.spec-on .footer::before,
+body.spec-on .footer::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    height: var(--pad);
+    background: var(--guide);
+    pointer-events: none;
+}
+
+body.spec-on .sec::before,
+body.spec-on .footer::before {
+    top: 0;
+}
+
+body.spec-on .sec::after,
+body.spec-on .footer::after {
+    bottom: 0;
+}
+
+body.spec-on .spec {
+    position: absolute;
+    left: 8px;
+    top: calc(var(--pad) / 2 - 12px);
+    z-index: 6;
+    display: block;
+    padding: 2px 8px;
+    background: var(--pri);
+    color: #fff;
+    font-size: 11px;
+    border-radius: 2px;
+}
+
+.tog {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    padding: 10px 16px;
+    background: var(--pri);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 24px;
+}
+
+
+/* ---------------------------------------------------------
+   6. 공통 반응형
+   --------------------------------------------------------- */
+@media (min-width: 861px) {
+
+    /* 스펙 보기: 12칼럼 오버레이 (FF0000 10%) */
+    body.spec-on::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        z-index: 55;
+        width: 100%;
+        max-width: var(--w);
+        padding-inline: var(--gut);
+        transform: translateX(-50%);
+        background: repeating-linear-gradient(90deg,
+                rgba(255, 0, 0, .1) 0,
+                rgba(255, 0, 0, .1) calc((100% - 264px) / 12),
+                transparent calc((100% - 264px) / 12),
+                transparent calc((100% - 264px) / 12 + 24px));
+        background-origin: content-box;
+        background-clip: content-box;
+        pointer-events: none;
+    }
+}
+
+/* 1281px 이상: 전체 메뉴 숨김 */
+@media (min-width: 1281px) {
+    .drawer {
+        display: none;
+    }
+}
+
+/* 1280px 이하: GNB 숨기고 햄버거 + 페이지 스크롤바 숨김 */
+@media (max-width: 1280px) {
+
+    /* 태블릿·모바일: 세로 스크롤바 숨김 (스크롤은 그대로 됨) */
+    html {
+        scrollbar-width: none;
+        /* Firefox, 최신 Chrome */
+        scrollbar-gutter: auto;
+        /* 스크롤바 자리도 비워두지 않음 */
+    }
+
+    html::-webkit-scrollbar {
+        display: none;
+        /* Safari, 예전 Chrome */
+    }
+
+    .gnb,
+    .util .lang {
+        display: none;
+    }
+
+    .burger {
+        display: flex;
+    }
+}
+
+@media (max-width: 860px) {
+    .sec-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* 640px 이하: 헤더 버튼은 전체 메뉴 안으로 */
+@media (max-width: 640px) {
+    .util .btn {
+        display: none;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   7. 동작 줄이기 설정한 기기
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js .rv {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

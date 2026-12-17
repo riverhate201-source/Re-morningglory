@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공식 쇼핑몰 | 모닝글로리</title>
+
+    <link rel="shortcut icon" href="./images/favicon_b.png" type="image/x-icon">
+
+    <!-- 폰트 -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <!-- 부드러운 스크롤 (Lenis) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+    <!-- 내 CSS -->
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- JS가 켜져 있을 때만 '스르륵 등장' 효과를 쓰기 위한 표시 -->
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+    <script src="./js/custom.js" defer></script>
+</head>
+
+<body class="sub-page">
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <div class="wrap in">
+            <h1 class="logo">
+                <a href="./index.html">
+                    <img class="logo-w" src="./images/logo_white.png" alt="morning glory">
+                    <img class="logo-b" src="./images/logo_black.png" alt="">
+                </a>
+            </h1>
+
+            <nav class="gnb" aria-label="주메뉴">
+                <ul>
+                    <li>
+                        <a href="#">회사소개</a>
+                        <div class="sub">
+                            <a href="#">기업소개·비전</a>
+                            <a href="#">연혁·CI</a>
+                            <a href="#">재무정보</a>
+                            <a href="#">인재채용</a>
+                            <a href="#">오시는 길</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#">디자인 연구소</a>
+                        <div class="sub">
+                            <a href="#">연구소 소개</a>
+                            <a href="#">디자인 철학</a>
+                            <a href="#">오리지널 캐릭터</a>
+                            <a href="#">E-Catalog</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="./shop.html" aria-current="page">쇼핑몰</a>
+                        <div class="sub">
+                            <a href="./shop.html">공식 쇼핑몰 홈</a>
+                            <a href="./shop.html?cat=note">노트·지류</a>
+                            <a href="./shop.html?cat=pen">마하펜·필기구</a>
+                            <a href="./shop.html?cat=living">캐릭터·리빙</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#">사업안내</a>
+                        <div class="sub">
+                            <a href="#">국내·<wbr>해외·<wbr>특판사업</a>
+                            <a href="#">신규 가맹 안내</a>
+                            <a href="#">사업설명회·상담</a>
+                            <a href="#">가맹점 찾기</a>
+                            <a href="#">B2B 도매몰</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#">고객센터</a>
+                        <div class="sub">
+                            <a href="#">뉴스·공지사항</a>
+                            <a href="#">보도자료</a>
+                            <a href="#">고객 아이디어 제안</a>
+                            <a href="#">고객의 소리</a>
+                        </div>
+                    </li>
+                </ul>
+                <!-- 하위 메뉴 뒤에 깔리는 배경 패널 -->
+                <div class="mbg"></div>
+            </nav>
+
+            <div class="util">
+                <span class="lang">KR | EN</span>
+                <button class="cart-btn" type="button" aria-label="장바구니 열기"><svg viewBox="0 0 24 24" width="22"
+                        height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                        <path d="M3 6h18" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg><span class="num">0</span></button>
+                <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+                    <i></i><i></i><i></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 태블릿·모바일 메뉴 (1200px 이하) -->
+        <nav class="drawer" id="drawer" aria-label="전체메뉴" aria-hidden="true">
+            <div class="acc">
+                <details>
+                    <summary>회사소개<i data-lucide="chevron-down"></i></summary>
+                    <ul>
+                        <li><a href="#">기업소개·비전</a></li>
+                        <li><a href="#">연혁·CI</a></li>
+                        <li><a href="#">재무정보</a></li>
+                        <li><a href="#">인재채용</a></li>
+                        <li><a href="#">오시는 길</a></li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>디자인 연구소<i data-lucide="chevron-down"></i></summary>
+                    <ul>
+                        <li><a href="#">연구소 소개</a></li>
+                        <li><a href="#">디자인 철학</a></li>
+                        <li><a href="#">오리지널 캐릭터</a></li>
+                        <li><a href="#">E-Catalog</a></li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>쇼핑몰<i data-lucide="chevron-down"></i></summary>
+                    <ul>
+                        <li><a href="./shop.html">공식 쇼핑몰 홈</a></li>
+                        <li><a href="./shop.html?cat=note">노트·지류</a></li>
+                        <li><a href="./shop.html?cat=pen">마하펜·필기구</a></li>
+                        <li><a href="./shop.html?cat=living">캐릭터·리빙</a></li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>사업안내<i data-lucide="chevron-down"></i></summary>
+                    <ul>
+                        <li><a href="#">국내·해외·특판사업</a></li>
+                        <li><a href="#">신규 가맹 안내</a></li>
+                        <li><a href="#">사업설명회·상담</a></li>
+                        <li><a href="#">가맹점 찾기</a></li>
+                        <li><a href="#">B2B 도매몰</a></li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>고객센터<i data-lucide="chevron-down"></i></summary>
+                    <ul>
+                        <li><a href="#">뉴스·공지사항</a></li>
+                        <li><a href="#">보도자료</a></li>
+                        <li><a href="#">고객 아이디어 제안</a></li>
+                        <li><a href="#">고객의 소리</a></li>
+                    </ul>
+                </details>
+            </div>
+            <div class="btns">
+                <a class="btn sm wh" href="#">도매몰</a>
+            </div>
+            <p class="cap lang">KR | EN</p>
+        </nav>
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+    <main id="main" class="shop">
+
+        <!-- 페이지 타이틀 + 검색 -->
+        <section class="sub-top">
+            <div class="wrap">
+                <!-- 왼쪽: 타이틀 + 검색 -->
+                <div class="sub-txt">
+                    <p class="loc"><a href="./index.html">홈</a><i data-lucide="chevron-right"></i><span>쇼핑몰</span></p>
+                    <h2><span class="lt">Official</span> Store</h2>
+                    <p class="desc">필요한 문구를 담고, 한 번에 주문하세요.</p>
+                    <form class="search" role="search">
+                        <input type="search" name="q" placeholder="상품명을 검색하세요" aria-label="상품 검색" autocomplete="off">
+                        <button type="submit" aria-label="검색"><i data-lucide="search"></i></button>
+
+                        <!-- 검색 미리보기: 입력하면 바로 아래에 결과 (JS가 채움) -->
+                        <div class="sres" hidden>
+                            <ul class="sres-list"></ul>
+                            <button type="submit" class="sres-all">검색 결과 <b>0</b>개 전체 보기</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 오른쪽: 홍보 슬라이드 (Swiper) -->
+                <div class="promo swiper" aria-label="이벤트·신상품">
+                    <div class="swiper-wrapper">
+                        <a class="swiper-slide promo-item" href="./detail.html?id=p01">
+                            <img class="cut" src="./images/products/cut/p01.png" alt="2027 위클리 플래너 A5 네이비">
+                            <span class="go">자세히 보기<i data-lucide="arrow-right"></i></span>
+                        </a>
+                        <a class="swiper-slide promo-item" href="./detail.html?id=p08">
+                            <img class="cut" src="./images/products/cut/p08.png" alt="파스텔 젤펜 6색">
+                            <span class="go">자세히 보기<i data-lucide="arrow-right"></i></span>
+                        </a>
+                        <a class="swiper-slide promo-item" href="./detail.html?id=p11">
+                            <img class="cut" src="./images/products/cut/p11.png" alt="데일리 펜 파우치">
+                            <span class="go">자세히 보기<i data-lucide="arrow-right"></i></span>
+                        </a>
+                        <a class="swiper-slide promo-item coupon" href="#">
+                            <img class="cut" src="./images/products/cut/coupon.png" alt="회원가입 첫 주문 10% 할인 쿠폰">
+                            <span class="go">쿠폰 받기<i data-lucide="arrow-right"></i></span>
+                        </a>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 베스트 -->
+        <section class="sec" id="best">
+            <span class="spec">BEST</span>
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="cap">BEST</p>
+                        <h2>지금 가장 많이 담는 문구</h2>
+                    </div>
+                    <p>고민될 땐 많이 찾는 상품부터 담아보세요.</p>
+                </div>
+                <ul class="prd-list best">
+                    <li class="prd" data-id="p01" data-name="2027 위클리 플래너 A5 네이비" data-price="14400" data-cat="note"
+                        data-rank="1" data-date="20261120">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p01.jpg"
+                                alt="2027 위클리 플래너 A5 네이비" loading="lazy"><span class="rank">1</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">2027 위클리 플래너 A5 네이비</a></p>
+                            <p class="price"><span class="rate">10%</span><strong>14,400</strong>원<del>16,000원</del></p>
+                        </div>
+                        <button class="add" type="button" aria-label="2027 위클리 플래너 A5 네이비 장바구니 담기"><svg
+                                viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p07" data-name="마하펜 0.5 3색 세트" data-price="4800" data-cat="pen"
+                        data-rank="2" data-date="20260620">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p07.jpg" alt="마하펜 0.5 3색 세트"
+                                loading="lazy"><span class="rank">2</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">마하펜 0.5 3색 세트</a></p>
+                            <p class="price"><strong>4,800</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="마하펜 0.5 3색 세트 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p13" data-name="데스크 정리함" data-price="15800" data-cat="living" data-rank="3"
+                        data-date="20261001">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p13.jpg" alt="데스크 정리함"
+                                loading="lazy"><span class="rank">3</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">데스크 정리함</a></p>
+                            <p class="price"><strong>15,800</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="데스크 정리함 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p06" data-name="컬러 메모패드 3종" data-price="4500" data-cat="note" data-rank="4"
+                        data-date="20260705">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p06.jpg" alt="컬러 메모패드 3종"
+                                loading="lazy"><span class="rank">4</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">컬러 메모패드 3종</a></p>
+                            <p class="price"><strong>4,500</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="컬러 메모패드 3종 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 전체 상품 -->
+        <section class="sec alt" id="list">
+            <span class="spec">전체 상품</span>
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="cap">ALL PRODUCTS</p>
+                        <h2>전체 상품</h2>
+                    </div>
+                </div>
+
+                <!-- 카테고리 탭 / 개수 / 정렬 -->
+                <div class="toolbar">
+                    <div class="tabs" role="group" aria-label="카테고리">
+                        <button type="button" class="on" data-cat="all" aria-pressed="true">전체</button>
+                        <button type="button" data-cat="note" aria-pressed="false">노트·지류</button>
+                        <button type="button" data-cat="pen" aria-pressed="false">마하펜·필기구</button>
+                        <button type="button" data-cat="living" aria-pressed="false">캐릭터·리빙</button>
+                    </div>
+                    <div class="opt">
+                        <p class="count">총 <b>16</b>개</p>
+                        <select class="sort" aria-label="정렬">
+                            <option value="rank">인기순</option>
+                            <option value="date">신상품순</option>
+                            <option value="low">낮은 가격순</option>
+                            <option value="high">높은 가격순</option>
+                        </select>
+                    </div>
+                </div>
+
+                <ul class="prd-list all">
+                    <li class="prd" data-id="p01" data-name="2027 위클리 플래너 A5 네이비" data-price="14400" data-cat="note"
+                        data-rank="1" data-date="20261120">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p01.jpg"
+                                alt="2027 위클리 플래너 A5 네이비" loading="lazy"><span class="badge best">BEST</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">2027 위클리 플래너 A5 네이비</a></p>
+                            <p class="price"><span class="rate">10%</span><strong>14,400</strong>원<del>16,000원</del></p>
+                        </div>
+                        <button class="add" type="button" aria-label="2027 위클리 플래너 A5 네이비 장바구니 담기"><svg
+                                viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p07" data-name="마하펜 0.5 3색 세트" data-price="4800" data-cat="pen"
+                        data-rank="2" data-date="20260620">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p07.jpg" alt="마하펜 0.5 3색 세트"
+                                loading="lazy"><span class="badge best">BEST</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">마하펜 0.5 3색 세트</a></p>
+                            <p class="price"><strong>4,800</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="마하펜 0.5 3색 세트 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p13" data-name="데스크 정리함" data-price="15800" data-cat="living" data-rank="3"
+                        data-date="20261001">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p13.jpg" alt="데스크 정리함"
+                                loading="lazy"><span class="badge best">BEST</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">데스크 정리함</a></p>
+                            <p class="price"><strong>15,800</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="데스크 정리함 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p06" data-name="컬러 메모패드 3종" data-price="4500" data-cat="note" data-rank="4"
+                        data-date="20260705">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p06.jpg" alt="컬러 메모패드 3종"
+                                loading="lazy"><span class="badge best">BEST</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">컬러 메모패드 3종</a></p>
+                            <p class="price"><strong>4,500</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="컬러 메모패드 3종 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p14" data-name="2027 탁상 캘린더" data-price="6500" data-cat="note"
+                        data-rank="5" data-date="20261110">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p14.jpg" alt="2027 탁상 캘린더"
+                                loading="lazy"></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">2027 탁상 캘린더</a></p>
+                            <p class="price"><strong>6,500</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="2027 탁상 캘린더 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p02" data-name="2027 데일리 플래너 B6 아이보리" data-price="13600" data-cat="note"
+                        data-rank="6" data-date="20261201">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p02.jpg"
+                                alt="2027 데일리 플래너 B6 아이보리" loading="lazy"><span class="badge new">NEW</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">2027 데일리 플래너 B6 아이보리</a></p>
+                            <p class="price"><strong>13,600</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="2027 데일리 플래너 B6 아이보리 장바구니 담기"><svg
+                                viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p05" data-name="무지 노트 3권 세트" data-price="8900" data-cat="note"
+                        data-rank="7" data-date="20261015">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p05.jpg" alt="무지 노트 3권 세트"
+                                loading="lazy"></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">무지 노트 3권 세트</a></p>
+                            <p class="price"><span class="rate">10%</span><strong>8,900</strong>원<del>9,900원</del></p>
+                        </div>
+                        <button class="add" type="button" aria-label="무지 노트 3권 세트 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p08" data-name="파스텔 젤펜 6색" data-price="7200" data-cat="pen" data-rank="8"
+                        data-date="20261205">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p08.jpg" alt="파스텔 젤펜 6색"
+                                loading="lazy"><span class="badge new">NEW</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">파스텔 젤펜 6색</a></p>
+                            <p class="price"><strong>7,200</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="파스텔 젤펜 6색 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p03" data-name="하드커버 무지노트 A5" data-price="6800" data-cat="note"
+                        data-rank="9" data-date="20260910">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p03.jpg" alt="하드커버 무지노트 A5"
+                                loading="lazy"></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">하드커버 무지노트 A5</a></p>
+                            <p class="price"><strong>6,800</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="하드커버 무지노트 A5 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p09" data-name="형광펜 5색 세트" data-price="4950" data-cat="pen" data-rank="10"
+                        data-date="20260915">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p09.jpg" alt="형광펜 5색 세트"
+                                loading="lazy"></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">형광펜 5색 세트</a></p>
+                            <p class="price"><span class="rate">10%</span><strong>4,950</strong>원<del>5,500원</del></p>
+                        </div>
+                        <button class="add" type="button" aria-label="형광펜 5색 세트 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p04" data-name="스프링 노트 B5 스카이" data-price="3500" data-cat="note"
+                        data-rank="11" data-date="20260801">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p04.jpg" alt="스프링 노트 B5 스카이"
+                                loading="lazy"></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">스프링 노트 B5 스카이</a></p>
+                            <p class="price"><strong>3,500</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="스프링 노트 B5 스카이 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p11" data-name="데일리 펜 파우치" data-price="12000" data-cat="living"
+                        data-rank="12" data-date="20261210">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p11.jpg" alt="데일리 펜 파우치"
+                                loading="lazy"><span class="badge new">NEW</span></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">데일리 펜 파우치</a></p>
+                            <p class="price"><strong>12,000</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="데일리 펜 파우치 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p10" data-name="소프트 지우개 2개입" data-price="1600" data-cat="pen"
+                        data-rank="13" data-date="20260501">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p10.jpg" alt="소프트 지우개 2개입"
+                                loading="lazy"></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">소프트 지우개 2개입</a></p>
+                            <p class="price"><strong>1,600</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="소프트 지우개 2개입 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p12" data-name="스마일 데코 스티커" data-price="2500" data-cat="living"
+                        data-rank="14" data-date="20260601">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p12.jpg" alt="스마일 데코 스티커"
+                                loading="lazy"></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">스마일 데코 스티커</a></p>
+                            <p class="price"><strong>2,500</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="스마일 데코 스티커 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p15" data-name="마스킹테이프 4종" data-price="6000" data-cat="living"
+                        data-rank="15" data-date="20260720">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p15.jpg" alt="마스킹테이프 4종"
+                                loading="lazy"></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">마스킹테이프 4종</a></p>
+                            <p class="price"><strong>6,000</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="마스킹테이프 4종 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                    <li class="prd" data-id="p16" data-name="독도 에디션 지우개" data-price="1500" data-cat="pen" data-rank="16"
+                        data-date="20260815">
+                        <a class="thumb" href="./detail.html"><img src="./images/products/p16.jpg" alt="독도 에디션 지우개"
+                                loading="lazy"></a>
+                        <div class="info">
+                            <p class="name"><a href="./detail.html">독도 에디션 지우개</a></p>
+                            <p class="price"><strong>1,500</strong>원</p>
+                        </div>
+                        <button class="add" type="button" aria-label="독도 에디션 지우개 장바구니 담기"><svg viewBox="0 0 24 24"
+                                width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                            </svg><span>담기</span></button>
+                    </li>
+                </ul>
+                <p class="no-result" hidden>검색 결과가 없어요. 다른 단어로 찾아보세요.</p>
+                <div class="more"><button class="btn" type="button">상품 더 보기</button></div>
+            </div>
+        </section>
+
+        <!-- 구매 안내 -->
+        <section class="sec" id="guide">
+            <span class="spec">구매 안내</span>
+            <div class="wrap">
+                <ul class="shop-info">
+                    <li>
+                        <strong class="tit"><i data-lucide="truck"></i>배송 안내</strong>
+                        <p>평일 오후 0시 이전 주문은 당일 출고돼요.</p>
+                        <p class="cap">00,000원 이상 무료배송 (임시값)</p>
+                    </li>
+                    <li>
+                        <strong class="tit"><i data-lucide="refresh-ccw"></i>교환·반품</strong>
+                        <p>받은 날로부터 7일 이내 신청할 수 있어요.</p>
+                        <p class="cap">단순 변심은 왕복 배송비 고객 부담 (임시값)</p>
+                    </li>
+                    <li>
+                        <strong class="tit"><i data-lucide="headset"></i>고객센터</strong>
+                        <p>02-0000-0000</p>
+                        <p class="cap">평일 00:00 ~ 00:00 (임시값)</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ================= 장바구니 ================= -->
+    <!-- 하단 장바구니 바: 상품을 담으면 나타남 -->
+    <div class="cartbar" aria-live="polite">
+        <p class="sum"><b class="cnt">0</b>개 상품 · <strong class="total">0</strong>원</p>
+        <div class="btns">
+            <button class="btn sm view" type="button">장바구니 보기</button>
+            <a class="btn sm wh" href="./order.html">주문하기</a>
+        </div>
+    </div>
+
+    <!-- 장바구니 패널 -->
+    <div class="dim"></div>
+    <aside class="cart" aria-hidden="true" aria-label="장바구니">
+        <div class="cart-head">
+            <p class="tit">장바구니</p>
+            <button class="close" type="button" aria-label="장바구니 닫기"><svg viewBox="0 0 24 24" width="20" height="20"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                </svg></button>
+        </div>
+        <ul class="cart-list"></ul>
+        <p class="empty">장바구니가 비어 있어요.</p>
+        <div class="cart-foot">
+            <p class="row"><span>상품 금액</span><strong><b class="total">0</b>원</strong></p>
+            <a class="btn fill order" href="./order.html">주문하기</a>
+            <button class="btn keep" type="button">쇼핑 계속하기</button>
+        </div>
+    </aside>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <span class="spec">FOOTER</span>
+        <div class="wrap cols">
+            <div>
+                <a class="logo" href="./index.html"><img src="./images/logo_white.png" alt="morning glory"></a>
+                <p>법인명·대표자·사업자등록번호·주소</p>
+                <p>Copyright © morningglory. All Rights Reserved.</p>
+            </div>
+            <div>
+                <p>개인정보처리방침 · 이용약관 · 가맹점안내 · 매장찾기 · 인재채용</p>
+                <p>[제품 AS 문의] 02-0000-0000</p>
+                <p>SNS · 인증 마크</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 개발용: 패딩·12칼럼 가이드 버튼 (배포할 때 삭제) -->
+    <button class="tog" type="button" aria-pressed="false">스펙 보기 (패딩·12칼럼)</button>
+
+</body>
+
+</html>

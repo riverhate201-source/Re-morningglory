@@ -1,0 +1,2544 @@
+@charset "utf-8";
+
+/* =========================================================
+   style.css
+   페이지마다 다른 스타일 (공통은 base.css)
+
+   [MAIN] index.html
+   M1. 메인 비주얼
+   M2. 브랜드 소개
+   M3. 제품 카테고리
+   M4. 고정배경 (디자인 연구소)
+   M5. 사업안내
+   M6. 독도 디자인 에디션
+   M7. 소식
+   M8. 퀵링크 · 인재채용
+   M9. 메인 반응형
+
+   [SHOP] shop.html
+   S1. 홍보 슬라이드
+   S2. 검색
+   S3. 카테고리 탭 · 정렬
+   S4. 상품 목록
+   S5. 구매 안내
+   S6. 장바구니 (하단 바, 패널)
+   S7. 쇼핑몰 반응형
+
+      [ORDER] order.html
+   O1. 상단: 제목 + 진행 단계
+   O2. 레이아웃
+   O3. 주문 상품
+   O4. 배송 정보 입력칸
+   O5. 결제 수단
+   O6. 결제 금액
+   O7. 주문 완료
+   O8. 결제 반응형
+
+   [DETAIL] detail.html
+   D1. 상품 정보
+   D2. 브랜드 약속
+   D3. 상세 반응형
+
+/* #########################################################
+   [MAIN] index.html
+   ######################################################### */
+
+/* ---------------------------------------------------------
+   M1. 메인 비주얼
+   --------------------------------------------------------- */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 560px;
+    overflow: hidden;
+    background: #222;
+    color: #f1f1ee;
+}
+
+.hero .swiper {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero .swiper-wrapper {
+    /* 천천히 출발 → 가운데서 빠르게 → 부드럽게 멈춤: 유리를 쫙 닦는 느낌 */
+    transition-timing-function: cubic-bezier(.77, 0, .175, 1);
+}
+
+/* 넘어갈 때 화면을 한 번 쓸고 지나가는 빛줄기 (JS가 .wipe-next / .wipe-prev를 붙임) */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .16) 50%, transparent 65%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero.wipe-next::after {
+    animation: wipe-next 1s cubic-bezier(.77, 0, .175, 1);
+}
+
+.hero.wipe-prev::after {
+    animation: wipe-prev 1s cubic-bezier(.77, 0, .175, 1);
+}
+
+@keyframes wipe-next {
+    from {
+        opacity: 1;
+        transform: translateX(110%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-110%);
+    }
+}
+
+@keyframes wipe-prev {
+    from {
+        opacity: 1;
+        transform: translateX(-110%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(110%);
+    }
+}
+
+.slide {
+    overflow: hidden;
+}
+
+/* 배경 사진: 슬라이드와 한 몸으로 같이 넘어감 */
+.slide .bg {
+    position: absolute;
+    inset: 0;
+    background: #14213a;
+}
+
+/* 글자 가독성 오버레이: 왼쪽 어둡게 + 8px 점 패턴 */
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(90deg, rgba(10, 20, 38, .85), rgba(10, 20, 38, .4) 55%, transparent),
+        radial-gradient(rgba(255, 255, 255, .14) 1px, transparent 1px) 0 0 / 8px 8px;
+}
+
+/* 텍스트: 헤더 높이 절반(36px)만큼 보정해서 시각적 중앙 */
+.slide .txt {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% + var(--hd) / 2);
+    z-index: 2;
+    transform: translateY(-50%);
+}
+
+.slide .txt .cap {
+    margin-bottom: 12px;
+    color: #c9c9c2;
+}
+
+/* 텍스트 순차 등장 */
+.slide .txt>* {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .9s ease, transform 1s cubic-bezier(.22, 1, .36, 1);
+}
+
+.swiper-slide-active .txt>* {
+    opacity: 1;
+    transform: none;
+}
+
+.swiper-slide-active .txt> :nth-child(1) {
+    transition-delay: .5s;
+}
+
+.swiper-slide-active .txt> :nth-child(2) {
+    transition-delay: .65s;
+}
+
+.swiper-slide-active .txt> :nth-child(3) {
+    transition-delay: .8s;
+}
+
+.swiper-slide-active .txt> :nth-child(4) {
+    transition-delay: .95s;
+}
+
+.slide .slogan {
+    margin-bottom: 16px;
+    font-size: 32px;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+}
+
+/* 마침표 포인트 */
+.slide .slogan .dot {
+    margin-left: -.02em;
+    color: var(--pt);
+    font-size: 1.2em;
+    line-height: 0;
+}
+
+.slide .txt p:not(.cap) {
+    margin-bottom: 32px;
+    font-size: 20px;
+    color: #dedcd6;
+}
+
+/* 버튼: 호버하면 왼쪽부터 Point 색이 차오르고, 떼면 오른쪽으로 빠져나감 */
+.slide .btn {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+    border-color: #f1f1ee;
+}
+
+.slide .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--pt);
+    transform: scaleX(0);
+    transform-origin: right center;
+    /* 뗄 때: 오른쪽으로 빠짐 */
+    transition: transform .5s cubic-bezier(.65, 0, .35, 1);
+    /* ease-in-out */
+}
+
+.slide .btn:hover::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+    /* 올릴 때: 왼쪽부터 참 */
+}
+
+/* 등장 효과(opacity, transform)는 그대로 두고 색 변화만 추가 */
+.slide .txt>.btn {
+    transition:
+        opacity .9s ease,
+        transform 1s cubic-bezier(.22, 1, .36, 1),
+        color .5s cubic-bezier(.65, 0, .35, 1),
+        border-color .5s cubic-bezier(.65, 0, .35, 1);
+}
+
+.slide .btn:hover {
+    background: transparent;
+    /* 배경은 ::before가 채움 */
+    border-color: var(--pt);
+    color: var(--pri);
+}
+
+/* 버튼 등장 순서: 등장(opacity, transform)은 .95초 뒤, 호버 색(color, border-color)은 바로
+   위의 transition 묶음보다 뒤에 있어야 덮어써지지 않음 */
+.swiper-slide-active .txt>.btn {
+    transition-delay: .95s, .95s, 0s, 0s;
+}
+
+/* 하단 컨트롤: 진행선 + 이전/일시정지/다음 */
+.hero .ctrl {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 88px;
+    z-index: 3;
+}
+
+.hero .ctrl .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prog {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.prog b {
+    position: relative;
+    display: block;
+    width: 120px;
+    height: 2px;
+    background: rgba(255, 255, 255, .3);
+}
+
+.prog b::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--p, 33%);
+    /* JS가 --p 값을 바꿈 */
+    height: 100%;
+    background: #fff;
+    transition: width .4s;
+}
+
+.arrows {
+    display: flex;
+    gap: 6px;
+}
+
+.arrows button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 36px;
+    height: 36px;
+    color: #fff;
+}
+
+.arrows svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* 재생 중: pause 아이콘 / 멈춤: play 아이콘 */
+.arrows .ic-play,
+.arrows .play.paused .ic-pause {
+    display: none;
+}
+
+.arrows .play.paused .ic-play {
+    display: block;
+}
+
+.arrows button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* SCROLL 안내선 + 떨어지는 점 */
+.scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 3;
+    transform: translateX(-50%);
+    font-size: 11px;
+    text-align: center;
+}
+
+.scroll::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 48px;
+    margin: 8px auto 0;
+    background: #f1f1ee;
+}
+
+.scroll::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 46px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: #fff;
+    animation: drop 2s ease-in infinite;
+}
+
+@keyframes drop {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   M2. 브랜드 소개
+   --------------------------------------------------------- */
+.brand .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+}
+
+.brand .img {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+}
+
+.brand .img .bgimg {
+    background-position: 82% 50%;
+    /* 펜 끝이 보이게 */
+}
+
+.brand h2 {
+    margin: 12px 0 20px;
+}
+
+.brand p:not(.cap) {
+    max-width: 44ch;
+    margin-bottom: 28px;
+    color: var(--mute);
+}
+
+
+/* ---------------------------------------------------------
+   M3. 제품 카테고리
+   데스크톱: 빈칸 없는 12칼럼 그리드 / 860px 이하: Swiper
+   --------------------------------------------------------- */
+.cwrap {
+    position: relative;
+}
+
+.cats-w {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: minmax(152px, auto);
+    gap: 16px;
+}
+
+.cat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 176px;
+    padding: 24px;
+    background: var(--ph);
+}
+
+.cat {
+    overflow: hidden;
+}
+
+/* 타일 사진: 호버하면 살짝 확대 */
+.cat .bgimg {
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.cat:hover .bgimg {
+    transform: scale(1.05);
+}
+
+/* 글자가 놓이는 아래쪽을 은은하게 밝혀서, 흰 박스 없이도 읽히게 */
+.cat::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60%;
+    background: linear-gradient(to top, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+.cat>*:not(.bgimg) {
+    position: relative;
+    z-index: 1;
+}
+
+.cat .cap {
+    margin-top: 4px;
+}
+
+.cat.a {
+    grid-column: span 6;
+    grid-row: span 2;
+}
+
+.cat.b,
+.cat.c {
+    grid-column: span 3;
+}
+
+.cat.d,
+.cat.e,
+.cat.f {
+    grid-column: span 6;
+}
+
+.cat.a .tit {
+    font-size: 26px;
+}
+
+/* 슬라이드 조작 줄 (860px 이하): 왼쪽 스크롤바 + 오른쪽 화살표, 모두 라인 안쪽 */
+.cnav {
+    display: none;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.cscroll {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    background: rgba(27, 54, 93, .15);
+}
+
+.cscroll .swiper-scrollbar-drag {
+    background: var(--ink);
+    cursor: grab;
+}
+
+.carrs {
+    display: flex;
+    gap: 8px;
+}
+
+/* 화살표: 사이트 버튼과 같은 각진 테두리 */
+.carr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    transition: background .2s, color .2s;
+}
+
+.carr svg {
+    width: 18px;
+    height: 18px;
+}
+
+.carr:hover {
+    background: var(--pri);
+    color: #fff;
+}
+
+.carr.swiper-button-disabled {
+    opacity: .3;
+    pointer-events: none;
+}
+
+.carr:focus-visible {
+    outline: 2px solid var(--pt);
+    outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------
+   M4. 고정 배경 (디자인 연구소)
+   스크롤해도 배경 사진은 제자리, 영역만 그 위를 지나감
+   --------------------------------------------------------- */
+.px {
+    display: flex;
+    align-items: center;
+    min-height: clamp(400px, 60vh, 560px);
+    clip-path: inset(0);
+    /* 화면에 고정된 배경 사진을 이 영역 크기로 잘라서 보여줌 */
+    background: var(--pri);
+    color: #f1f1ee;
+}
+
+/* 배경 사진: 화면에 고정 */
+.px .layer {
+    position: fixed;
+    inset: 0;
+}
+
+/* 네이비 60% 덮어서 글자 가독성 확보 */
+.px .layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(27, 54, 93, .6);
+}
+
+.px .wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.px h2 {
+    margin: 12px 0 18px;
+}
+
+.px p:not(.cap) {
+    max-width: 42ch;
+    margin-bottom: 28px;
+    color: #d4d2cc;
+}
+
+.px .cap {
+    color: #c9c9c2;
+}
+
+.px .btn {
+    border-color: #f1f1ee;
+}
+
+.px .btn:hover {
+    background: var(--pt);
+    border-color: var(--pt);
+    color: var(--pri);
+}
+
+
+/* ---------------------------------------------------------
+   M5. 사업안내
+   --------------------------------------------------------- */
+.biz li {
+    display: grid;
+    grid-template-columns: 80px 1fr 1.2fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 32px 0;
+    border-top: 1.5px solid var(--ink);
+}
+
+/* 모바일·태블릿에서만 마지막 아래 선 없애기 */
+.biz li:last-child {
+    border-bottom: 1.5px solid var(--ink);
+}
+
+@media (max-width: 860px) {
+    .biz li:last-child {
+        border-bottom: 0;
+    }
+}
+
+.biz li p {
+    color: var(--mute);
+}
+
+.biz .n {
+    font-size: 13px;
+    color: var(--mute);
+}
+
+
+/* ---------------------------------------------------------
+   M6. 독도 디자인 에디션
+   --------------------------------------------------------- */
+.cause .box {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    background: var(--bg);
+}
+
+.cause .pic {
+    position: relative;
+    min-height: 320px;
+    overflow: hidden;
+}
+
+.cause .prdt {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: clamp(200px, 42%, 320px);
+    height: auto;
+    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .35));
+}
+
+.cause .t {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: clamp(24px, 4vw, 48px);
+}
+
+.cause .t p:not(.cap) {
+    color: var(--mute);
+}
+
+
+/* ---------------------------------------------------------
+   M7. 소식
+   --------------------------------------------------------- */
+.news {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+}
+
+.news .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.news .head a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--mute);
+}
+
+.news .head a svg {
+    width: 14px;
+    height: 14px;
+}
+
+.news li {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 16px;
+}
+
+.news li:last-child {
+    border-bottom: 0;
+    /* 묶음 끝에는 선 없이: 다음 제목의 굵은 선이 새 묶음의 시작 */
+}
+
+.news li small {
+    display: block;
+    color: var(--mute);
+}
+
+.news .desc {
+    margin-top: 14px;
+}
+
+.news .ph {
+    height: 152px;
+    margin-top: 24px;
+}
+
+
+/* ---------------------------------------------------------
+   M8. 퀵링크 · 인재채용
+   --------------------------------------------------------- */
+.strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* 카드: Primary 톤 위에 사진 */
+.strip a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 200px;
+    padding: 24px;
+    overflow: hidden;
+    background: var(--pri);
+    color: #fff;
+}
+
+.strip a .bgimg {
+    opacity: .5;
+    mix-blend-mode: luminosity;
+    /* 사진 색을 빼고 밝기만 남겨 네이비 톤으로 */
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .3s;
+}
+
+/* 글자 쪽(왼쪽 위)을 더 진하게 */
+.strip a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(27, 54, 93, .9), rgba(27, 54, 93, .25));
+}
+
+.strip a>*:not(.bgimg) {
+    position: relative;
+    z-index: 1;
+}
+
+.strip a .cap {
+    color: #C7D2EC;
+}
+
+/* 화살표: 카드 맨 아래 */
+.strip a svg {
+    width: 20px;
+    height: 20px;
+    margin-top: auto;
+    transition: transform .3s;
+}
+
+.strip a:hover .bgimg {
+    transform: scale(1.06);
+    opacity: .7;
+}
+
+.strip a:hover svg {
+    transform: translateX(4px);
+}
+
+
+/* ---------------------------------------------------------
+   M9. 메인 반응형
+   --------------------------------------------------------- */
+
+/* 메인 비주얼 제목 크기 */
+@media (min-width: 1024px) {
+    .slide .slogan {
+        font-size: 40px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .slide .slogan {
+        font-size: 48px;
+    }
+}
+
+/* 861px 이상: 12칼럼 기준 배치 */
+@media (min-width: 861px) {
+    .brand .grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+    }
+
+    .brand .grid>.img {
+        grid-column: 1 / span 5;
+    }
+
+    .brand .grid>.t {
+        grid-column: 7 / span 6;
+    }
+
+    .biz li {
+        grid-template-columns: repeat(12, 1fr);
+        column-gap: 24px;
+    }
+
+    .biz li>.n {
+        grid-column: 1 / span 2;
+    }
+
+    .biz li>.tit {
+        grid-column: 3 / span 3;
+    }
+
+    .biz li>p {
+        grid-column: 6 / span 5;
+    }
+
+    .biz li>a {
+        grid-column: 11 / span 2;
+        justify-self: end;
+    }
+
+    .cause .box {
+        grid-template-columns: 7fr 5fr;
+    }
+
+    .cats-w,
+    .news,
+    .strip {
+        gap: 24px;
+    }
+}
+
+/* 860px 이하: 1열 + 제품 슬라이드 */
+@media (max-width: 860px) {
+
+    .brand .grid,
+    .cause .box,
+    .news {
+        grid-template-columns: 1fr;
+    }
+
+    .cat.a,
+    .cat.b,
+    .cat.c,
+    .cat.d,
+    .cat.e,
+    .cat.f {
+        grid-column: span 12;
+        grid-row: auto;
+    }
+
+    .cat {
+        min-height: 240px;
+    }
+
+    .cats {
+        overflow: hidden;
+    }
+
+    /* 그리드 → 가로 배열 */
+    .cats .cats-w.swiper-wrapper {
+        display: flex;
+        gap: 0;
+    }
+
+    .cnav {
+        display: flex;
+    }
+
+    /* 소식: 묶음 사이를 넓게 띄워서 구분 */
+    .news {
+        gap: 56px;
+    }
+
+    .biz li {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .strip {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* 640px 이하: 모바일 */
+@media (max-width: 640px) {
+    .slide .slogan {
+        font-size: 24px;
+    }
+
+    .slide .slogan br {
+        display: none;
+    }
+}
+
+/* 동작 줄이기 */
+@media (prefers-reduced-motion: reduce) {
+    .scroll::before {
+        animation: none;
+    }
+
+    .hero::after {
+        display: none;
+    }
+
+    .slide .bg,
+    .slide .txt>* {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* #########################################################
+   [SHOP] shop.html
+   ######################################################### */
+
+
+/* ---------------------------------------------------------
+   S1. 홍보 슬라이드 (타이틀 오른쪽)
+   --------------------------------------------------------- */
+/* 타이틀(왼쪽) + 홍보 슬라이드(오른쪽) */
+.sub-top .wrap {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+.sub-txt {
+    grid-column: 1 / span 6;
+}
+
+.promo {
+    grid-column: 7 / span 6;
+    width: 100%;
+    height: 380px;
+    /* Swiper 페이지네이션 색·크기 (Swiper가 제공하는 변수) */
+    --swiper-pagination-color: var(--pri);
+    --swiper-pagination-bullet-inactive-color: var(--pri);
+    --swiper-pagination-bullet-inactive-opacity: .25;
+    --swiper-pagination-bullet-size: 8px;
+    --swiper-pagination-bullet-horizontal-gap: 4px;
+}
+
+/* 슬라이드: 제품 사진을 가운데에 크게
+   위 64px은 동그라미 자리라 비워서 사진을 아래로 내리고,
+   아래 48px은 자세히 보기 줄 */
+.promo-item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 64px 0 48px;
+}
+
+.promo-item .cut {
+    width: auto;
+    height: 100%;
+    max-width: 70%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 12px rgba(27, 54, 93, .2));
+}
+
+/* 자세히 보기: 평소엔 숨기고, 호버하면 오른쪽 아래(콘텐츠 오른쪽 라인)에 나타남 */
+.promo-item .go {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .3s, transform .3s cubic-bezier(.65, 0, .35, 1);
+}
+
+.promo-item .go svg {
+    width: 16px;
+    height: 16px;
+}
+
+.promo-item:hover .go,
+.promo-item:focus-visible .go {
+    opacity: 1;
+    transform: none;
+}
+
+/* 마우스가 없는 기기(휴대폰·태블릿)는 호버가 없으니 항상 보이게 */
+@media (hover: none) {
+    .promo-item .go {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* 쿠폰 슬라이드: 쿠폰 이미지가 가로로 길어서 폭을 더 넉넉하게 */
+.promo-item.coupon .cut {
+    max-width: 86%;
+}
+
+/* 동그라미: 오른쪽 위 */
+.promo .swiper-pagination.swiper-pagination-horizontal {
+    top: 8px;
+    bottom: auto;
+    left: auto;
+    right: -4px;
+    /* 점마다 양옆 4px 여백이 있어서 그만큼 당겨 라인에 맞춤 */
+    width: auto;
+    line-height: 0;
+}
+
+.promo .swiper-pagination-bullet {
+    transition: opacity .3s;
+}
+
+/* 쇼핑몰 상단: 네이비 톤 + 모눈종이 패턴 + 제품 조명 */
+.dark-top main {
+    padding-top: 0;
+    /* 헤더가 투명하게 위에 얹히므로 내리지 않음 */
+}
+
+.shop .sub-top {
+    padding: 64px 0;
+    /* 헤더 아래부터 시작하므로 위아래 64px 같게 */
+    /* 헤더 높이 + 위아래 64px 같게 */
+    background:
+        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(180deg, #13284a, var(--pri));
+    color: #fff;
+}
+
+.shop .sub-top .loc {
+    color: #C7D2EC;
+}
+
+.shop .sub-top h2 {
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.shop .sub-top h2 .lt {
+    font-weight: 200;
+    /* 굵기 대비: Official은 가늘게, Store는 굵게 */
+    color: var(--pt);
+}
+
+.shop .sub-top .desc {
+    color: #C7D2EC;
+}
+
+.shop .search {
+    height: 56px;
+    border-color: transparent;
+    color: var(--ink);
+    /* 상단의 흰 글자색을 물려받지 않게 (돋보기 아이콘이 보이도록) */
+}
+
+/* 네이비 위라서 동그라미·자세히 보기를 흰색으로 */
+.shop .promo {
+    --swiper-pagination-color: #fff;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: .35;
+}
+
+.shop .promo-item .cut {
+    position: relative;
+    z-index: 1;
+    /* 조명보다 위에 */
+    filter: drop-shadow(0 20px 24px rgba(0, 0, 0, .35));
+}
+
+/* 제품 뒤 조명: 둥근 빛 */
+.shop .promo-item::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(360px, 80%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(140, 165, 221, .45), rgba(140, 165, 221, .08) 60%, transparent 70%);
+    transform: translate(-50%, -46%);
+}
+
+/* 제품 아래 바닥 그림자 */
+.shop .promo-item::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 32px;
+    width: min(320px, 70%);
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, .35), transparent 70%);
+    transform: translateX(-50%);
+}
+
+.shop .promo-item .go {
+    color: #fff;
+}
+
+
+/* ---------------------------------------------------------
+   S2. 검색
+   --------------------------------------------------------- */
+
+.search {
+    display: flex;
+    max-width: 480px;
+    height: 48px;
+    margin-top: 32px;
+    border: 1.5px solid var(--ink);
+    background: var(--bg);
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 16px;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--ink);
+}
+
+.search input:focus {
+    outline: none;
+}
+
+.search:focus-within {
+    outline: 2px solid var(--pt);
+    outline-offset: 2px;
+}
+
+.search button {
+    display: flex;
+    /* 아이콘을 버튼 정중앙에 */
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+}
+
+.search button svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* 검색 미리보기: 검색창 바로 아래에 떠 있는 결과 창 */
+.search {
+    position: relative;
+}
+
+.sres {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: -1.5px;
+    /* 검색창 테두리(1.5px)와 양옆 끝을 맞춤 */
+    right: -1.5px;
+    z-index: 10;
+    border: 1.5px solid var(--ink);
+    background: var(--bg);
+    box-shadow: 0 16px 32px rgba(27, 54, 93, .12);
+}
+
+.sres[hidden] {
+    display: none;
+}
+
+.sres-list a {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 16px;
+    transition: background .2s;
+}
+
+.sres-list a:hover,
+.sres-list a:focus-visible {
+    background: var(--sec);
+}
+
+.sres-list img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    background: var(--ph);
+}
+
+.sres-list .nm {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* 검색어와 같은 부분 */
+.sres-list .nm b {
+    color: var(--pri);
+    font-weight: 700;
+    box-shadow: inset 0 -6px 0 rgba(140, 165, 221, .35);
+    /* 형광펜처럼 밑줄 */
+}
+
+.sres-list .pr {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sres-none {
+    padding: 20px 16px;
+    color: var(--mute);
+    font-size: 14px;
+}
+
+/* .search button(돋보기 48px) 규칙보다 우선하도록 .search를 붙임 */
+.search .sres-all {
+    display: block;
+    width: 100%;
+    height: 44px;
+    border-top: 1px solid #ddd;
+    color: var(--pri);
+    font-size: 14px;
+    transition: background .2s;
+}
+
+.search .sres-all[hidden] {
+    display: none;
+}
+
+.search .sres-all:hover {
+    background: var(--sec);
+}
+
+/* ---------------------------------------------------------
+   S3. 카테고리 탭 · 개수 · 정렬
+   --------------------------------------------------------- */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tabs button {
+    height: 40px;
+    padding: 0 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    background: var(--bg);
+    font-size: 14px;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.tabs button:not(.on):hover {
+    border-color: var(--pri);
+    color: var(--pri);
+}
+
+.tabs button.on {
+    background: var(--pri);
+    border-color: var(--pri);
+    color: #fff;
+}
+
+.opt {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.opt .count b {
+    color: var(--pri);
+}
+
+.sort {
+    height: 40px;
+    padding: 0 32px 0 12px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    font: inherit;
+    color: var(--ink);
+}
+
+
+/* ---------------------------------------------------------
+   S4. 상품 목록
+   --------------------------------------------------------- */
+
+.prd-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px 24px;
+}
+
+.prd {
+    display: flex;
+    flex-direction: column;
+}
+
+.prd[hidden] {
+    display: none;
+}
+
+.prd .thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--ph);
+}
+
+.prd .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.prd .thumb:hover img {
+    transform: scale(1.05);
+}
+
+/* NEW / BEST 배지 */
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 8px;
+    background: var(--pri);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.badge.new {
+    background: var(--pt);
+    color: var(--pri);
+}
+
+/* 베스트 순위 */
+.rank {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--pri);
+    color: #fff;
+    font-weight: 700;
+    line-height: 40px;
+    text-align: center;
+}
+
+.prd .info {
+    flex: 1;
+    margin-top: 16px;
+}
+
+/* 상품명: 두 줄까지 */
+.prd .name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.prd .price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 4px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.prd .price .rate {
+    margin-right: 4px;
+    color: var(--sale);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.prd .price strong {
+    font-size: 18px;
+}
+
+.prd .price del {
+    margin-left: 8px;
+    color: var(--mute);
+    font-size: 13px;
+}
+
+/* 담기 버튼: 카드 폭 가득 */
+.prd .add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 40px;
+    margin-top: 16px;
+    border: 1.5px solid var(--ink);
+    font-size: 14px;
+    transition: background .2s, color .2s;
+}
+
+.prd .add:hover,
+.prd .add.done {
+    background: var(--pri);
+    color: #fff;
+}
+
+.no-result {
+    padding: 80px 0;
+    color: var(--mute);
+    text-align: center;
+}
+
+.more {
+    margin-top: 56px;
+    text-align: center;
+}
+
+.more[hidden] {
+    display: none;
+}
+
+
+/* ---------------------------------------------------------
+   S5. 구매 안내
+   --------------------------------------------------------- */
+
+.shop-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.shop-info li {
+    padding: 32px;
+    border-top: 1.5px solid var(--ink);
+    background: var(--bg2);
+}
+
+.shop-info .tit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* 아이콘: 흰 동그라미 안에 */
+.shop-info .tit svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    padding: 10px;
+    box-sizing: content-box;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--pri);
+}
+
+.shop-info .cap {
+    margin-top: 4px;
+}
+
+
+/* ---------------------------------------------------------
+   S6. 장바구니 (하단 바, 패널)
+   --------------------------------------------------------- */
+/* 하단 장바구니 바 */
+.cartbar {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 45;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    width: min(720px, calc(100% - 32px));
+    padding: 12px 12px 12px 24px;
+    border-radius: 8px;
+    background: var(--pri);
+    color: #fff;
+    box-shadow: 0 16px 40px rgba(10, 20, 38, .3);
+    transform: translate(-50%, 160%);
+    visibility: hidden;
+    /* 비어 있을 땐 키보드 포커스도 안 가게 */
+    transition: transform .4s cubic-bezier(.22, 1, .36, 1), visibility .4s;
+}
+
+.cartbar.on {
+    transform: translate(-50%, 0);
+    visibility: visible;
+}
+
+.cartbar .sum strong {
+    font-size: 18px;
+}
+
+.cartbar .btns {
+    display: flex;
+    gap: 8px;
+}
+
+.cartbar .view {
+    border-color: rgba(255, 255, 255, .6);
+    color: #fff;
+}
+
+/* 네이비 바 위 버튼 호버: 장바구니 보기 = Point, 주문하기 = 흰색 */
+.cartbar .view:hover {
+    background: var(--pt);
+    border-color: var(--pt);
+    color: var(--pri);
+}
+
+/* 네이비 바 위의 주문하기: 호버하면 흰색 */
+.cartbar .btn.wh:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--pri);
+}
+
+/* 담았을 때 개수가 톡 튀는 효과 */
+.bump {
+    animation: bump .4s ease;
+}
+
+@keyframes bump {
+    40% {
+        transform: scale(1.35);
+    }
+}
+
+/* 장바구니 패널 */
+.dim {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgba(10, 20, 38, .4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s, visibility .3s;
+}
+
+.cart {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    width: min(420px, 100%);
+    background: var(--bg);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1), visibility .35s;
+}
+
+.cart-on {
+    overflow: hidden;
+    /* 패널이 열리면 뒤 페이지 스크롤 막기 */
+}
+
+.cart-on .dim {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-on .cart {
+    transform: none;
+    visibility: visible;
+}
+
+.cart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--hd);
+    padding: 0 24px;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-head .close {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.cart-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 24px;
+}
+
+.cart-list li {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-list img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    background: var(--ph);
+}
+
+.cart-list .nm {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.cart-list .pr {
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+/* 수량 조절 */
+.qty {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+}
+
+.qty button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+.qty svg {
+    width: 14px;
+    height: 14px;
+}
+
+.qty span {
+    min-width: 24px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.cart-list .del {
+    grid-column: 3;
+    justify-self: end;
+    font-size: 12px;
+    color: var(--mute);
+    text-decoration: underline;
+}
+
+.cart .empty {
+    flex: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--mute);
+}
+
+.cart.is-empty .empty {
+    display: flex;
+}
+
+.cart.is-empty .cart-list {
+    display: none;
+}
+
+.cart-foot {
+    display: grid;
+    gap: 8px;
+    padding: 24px;
+    border-top: 1px solid #ddd;
+}
+
+.cart-foot .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+
+.cart-foot .row strong {
+    font-size: 20px;
+}
+
+.cart-foot .btn {
+    width: 100%;
+}
+
+.cart.is-empty .order {
+    opacity: .4;
+    pointer-events: none;
+}
+
+
+/* ---------------------------------------------------------
+   S7. 쇼핑몰 반응형
+   --------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+    .prd-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 860px) {
+
+    .sub-txt,
+    .promo {
+        grid-column: 1 / -1;
+    }
+
+    /* 860px 이하: 모바일과 같은 배치 */
+    .sub-top {
+        padding-block: 40px;
+    }
+
+    .shop .sub-top {
+        padding: 40px 0;
+    }
+
+    .search {
+        max-width: none;
+        /* 검색창 양옆 꽉 채움 */
+    }
+
+    .promo {
+        height: 320px;
+    }
+
+    /* 동그라미가 아래로 가니 위 여백은 줄이고 사진을 아래쪽에 */
+    .promo-item {
+        padding: 24px 0 48px;
+    }
+
+    /* 동그라미: 왼쪽 아래 (오른쪽 아래 자세히 보기와 같은 줄) */
+    .promo .swiper-pagination.swiper-pagination-horizontal {
+        top: auto;
+        bottom: 12px;
+        left: -4px;
+        /* 점 양옆 4px 여백만큼 당겨 왼쪽 라인에 맞춤 */
+        right: auto;
+    }
+
+    .shop-info {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .promo {
+        height: 280px;
+    }
+
+    /* 탭: 줄바꿈 대신 옆으로 넘기기 */
+    .toolbar {
+        align-items: stretch;
+    }
+
+    .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: calc(var(--gut) * -1);
+        padding-inline: var(--gut);
+        scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tabs button {
+        flex-shrink: 0;
+    }
+
+    .prd-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 12px;
+    }
+
+    .prd .name {
+        font-size: 14px;
+    }
+
+    .prd .price strong,
+    .prd .price .rate {
+        font-size: 16px;
+    }
+
+    .prd .price del {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .cartbar {
+        padding-left: 16px;
+        bottom: 12px;
+    }
+
+    .cartbar .view {
+        display: none;
+    }
+
+    /* 모바일: 바 자체를 눌러 장바구니 열기 */
+}
+
+
+
+
+/* #########################################################
+   [ORDER] order.html
+   ######################################################### */
+
+/* ---------------------------------------------------------
+   O1. 상단: 제목 + 진행 단계
+   --------------------------------------------------------- */
+.order .sub-top .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.steps {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--mute);
+}
+
+.steps li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 단계 사이 연결선 */
+.steps li+li::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    margin-right: 4px;
+    background: var(--line);
+}
+
+.steps span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.steps .done span {
+    background: var(--pt);
+    border-color: var(--pt);
+    color: var(--pri);
+}
+
+.steps .on {
+    color: var(--pri);
+    font-weight: 700;
+}
+
+.steps .on span {
+    background: var(--pri);
+    border-color: var(--pri);
+    color: #fff;
+}
+
+
+/* ---------------------------------------------------------
+   O2. 레이아웃: 주문서 8칸 + 결제 금액 4칸
+   --------------------------------------------------------- */
+.order-form {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.order-form[hidden] {
+    display: none;
+}
+
+.order-main {
+    display: grid;
+    grid-column: 1 / span 8;
+    gap: 24px;
+}
+
+/* 결제 금액: 스크롤해도 헤더 아래에 붙어 있음 */
+.order-sum {
+    position: sticky;
+    top: calc(var(--hd) + 24px);
+    grid-column: 9 / span 4;
+}
+
+.order .box {
+    padding: 32px;
+    border: 1px solid #ddd;
+    background: var(--bg);
+}
+
+.box-tit {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.box-tit em,
+.lb em,
+.agree em {
+    color: var(--sale);
+    font-style: normal;
+}
+
+
+/* ---------------------------------------------------------
+   O3. 주문 상품
+   --------------------------------------------------------- */
+.o-list li {
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.o-list li:last-child {
+    border-bottom: 0;
+}
+
+.o-list img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    background: var(--ph);
+}
+
+.o-list .pr {
+    min-width: 88px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.o-empty {
+    padding: 32px 0;
+    color: var(--mute);
+    text-align: center;
+}
+
+.o-empty a {
+    color: var(--pri);
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------
+   O4. 배송 정보 입력칸
+   --------------------------------------------------------- */
+.fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding-top: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.lb {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.order input[type="text"],
+.order input[type="tel"],
+.order select {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    font: inherit;
+    color: var(--ink);
+}
+
+.order input:focus,
+.order select:focus {
+    outline: none;
+    border-color: var(--pri);
+}
+
+.order input[readonly] {
+    background: var(--bg2);
+}
+
+.addr {
+    display: flex;
+    gap: 8px;
+}
+
+.addr input {
+    flex: 1;
+    min-width: 0;
+}
+
+.zip-btn {
+    height: 48px;
+}
+
+/* 에러: 비어 있으면 빨간 테두리 + 문구 */
+.err {
+    display: none;
+    font-size: 13px;
+    color: var(--sale);
+}
+
+.field.invalid input[required] {
+    border-color: var(--sale);
+}
+
+.field.invalid .err,
+.agree-err.show {
+    display: block;
+}
+
+
+/* ---------------------------------------------------------
+   O5. 결제 수단: 라디오를 카드 모양 버튼으로
+   --------------------------------------------------------- */
+.pay {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding-top: 16px;
+}
+
+.pay label {
+    position: relative;
+}
+
+/* 진짜 라디오는 숨기되 키보드로는 선택 가능하게 */
+.pay input {
+    position: absolute;
+    opacity: 0;
+}
+
+.pay span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 96px;
+    border: 1.5px solid var(--line);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.pay svg {
+    width: 24px;
+    height: 24px;
+}
+
+.pay span:hover {
+    border-color: var(--pri);
+}
+
+.pay input:checked+span {
+    background: var(--pri);
+    border-color: var(--pri);
+    color: #fff;
+}
+
+.pay input:focus-visible+span {
+    outline: 2px solid var(--pt);
+    outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------
+   O6. 결제 금액
+   --------------------------------------------------------- */
+.order-sum dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+}
+
+.order-sum dt {
+    color: var(--mute);
+}
+
+.order-sum .total {
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid #ddd;
+    font-weight: 700;
+}
+
+.order-sum .total dt {
+    color: var(--ink);
+}
+
+.order-sum .total b {
+    font-size: 24px;
+    color: var(--pri);
+}
+
+.ship-note {
+    margin-top: 4px;
+}
+
+.agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.agree input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--pri);
+    /* 체크박스 색 */
+}
+
+.agree-err {
+    margin-top: 8px;
+}
+
+.pay-btn {
+    width: 100%;
+    height: 56px;
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pay-btn:disabled {
+    opacity: .4;
+    pointer-events: none;
+}
+
+.demo {
+    margin-top: 12px;
+    text-align: center;
+}
+
+
+/* ---------------------------------------------------------
+   O7. 주문 완료
+   --------------------------------------------------------- */
+.order-done {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 48px 32px;
+    border: 1px solid #ddd;
+    background: var(--bg);
+    text-align: center;
+}
+
+.order-done[hidden] {
+    display: none;
+}
+
+.order-done>svg {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    color: var(--pri);
+}
+
+.order-done h2 {
+    margin-bottom: 8px;
+}
+
+.order-done dl {
+    margin: 32px 0;
+    border-top: 1.5px solid var(--ink);
+    text-align: left;
+}
+
+.order-done dl div {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-done dt {
+    color: var(--mute);
+}
+
+.order-done .btns {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* ---------------------------------------------------------
+   O8. 결제 반응형
+   --------------------------------------------------------- */
+@media (max-width: 1024px) {
+
+    .order-main,
+    .order-sum {
+        grid-column: 1 / -1;
+    }
+
+    .order-sum {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .order .box {
+        padding: 24px 20px;
+    }
+
+    .steps {
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .steps li+li::before {
+        width: 12px;
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .pay {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .o-list li {
+        grid-template-columns: 64px 1fr auto;
+    }
+
+    .o-list img {
+        width: 64px;
+        height: 64px;
+    }
+
+    /* 가격은 상품명 아래 줄로 */
+    .o-list .pr {
+        grid-column: 2 / -1;
+        text-align: left;
+    }
+}
+
+
+
+/* #########################################################
+   [DETAIL] detail.html
+   ######################################################### */
+
+/* ---------------------------------------------------------
+   D1. 상품 정보: 사진 6칸 + 정보 5칸
+   --------------------------------------------------------- */
+.dt-sec {
+    padding-block: 48px;
+    /* 위아래 동일 */
+}
+
+.dt {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 8px;
+}
+
+.dt[hidden] {
+    display: none;
+}
+
+.dt-img {
+    grid-column: 1 / span 6;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--ph);
+}
+
+.dt-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dt-info {
+    display: flex;
+    flex-direction: column;
+    grid-column: 8 / span 5;
+    gap: 16px;
+}
+
+/* 배지: 목록에서는 사진 위에 떠 있지만 여기서는 글자 흐름 안에 */
+.dt-info .badge {
+    position: static;
+    align-self: flex-start;
+}
+
+.d-desc {
+    color: var(--mute);
+}
+
+.d-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    padding-bottom: 24px;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.d-price .rate {
+    margin-right: 4px;
+    color: var(--sale);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.d-price strong {
+    font-size: 28px;
+}
+
+.d-price del {
+    margin-left: 8px;
+    color: var(--mute);
+    font-size: 14px;
+}
+
+.d-meta div {
+    display: flex;
+    gap: 16px;
+    padding: 4px 0;
+    font-size: 14px;
+}
+
+.d-meta dt {
+    flex-shrink: 0;
+    width: 56px;
+    color: var(--mute);
+}
+
+.d-qty {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.d-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.d-total b {
+    color: var(--pri);
+    font-size: 24px;
+}
+
+.d-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.d-btns .btn {
+    gap: 8px;
+    height: 56px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.d-btns svg {
+    width: 18px;
+    height: 18px;
+}
+
+.dt-none {
+    padding: 80px 0;
+    color: var(--mute);
+    text-align: center;
+}
+
+.dt-none a {
+    color: var(--pri);
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------
+   D2. 브랜드 약속
+   --------------------------------------------------------- */
+.d-points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.d-points li {
+    padding: 32px;
+    background: var(--bg);
+}
+
+.d-points svg {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 16px;
+    color: var(--pri);
+}
+
+.d-points .tit {
+    margin-bottom: 8px;
+}
+
+.d-points p {
+    color: var(--mute);
+}
+
+
+/* ---------------------------------------------------------
+   D3. 상세 반응형
+   --------------------------------------------------------- */
+@media (max-width: 860px) {
+
+    .dt-img,
+    .dt-info {
+        grid-column: 1 / -1;
+    }
+
+    .d-points {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .dt-sec {
+        padding-block: 24px;
+    }
+
+    .d-price .rate,
+    .d-price strong {
+        font-size: 24px;
+    }
+}

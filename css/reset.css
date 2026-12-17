@@ -1,0 +1,50 @@
+@charset "utf-8";
+
+/* =========================================================
+   reset.css
+   브라우저마다 다른 기본 스타일을 없애는 파일
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 휴대폰에서 버튼·링크를 누를 때 번쩍이는 파란 상자 없애기 */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    color: #333;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    vertical-align: top;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
