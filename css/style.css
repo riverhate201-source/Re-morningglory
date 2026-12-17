@@ -713,9 +713,27 @@
 }
 
 .news li {
-    padding: 16px 0;
     border-bottom: 1px solid var(--line);
     font-size: 16px;
+}
+
+/* 소식 하나하나 클릭: 줄 전체가 눌리게 위아래 여백을 링크에 */
+.news li a {
+    display: block;
+    padding: 16px 0;
+}
+
+.news li .nt {
+    transition: color .2s;
+}
+
+/* 호버: 제목만 Primary + 밑줄 (움직임 없이) */
+.news li a:hover .nt,
+.news li a:focus-visible .nt {
+    color: var(--pri);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    /* 밑줄을 글자에서 살짝 띄워 깔끔하게 */
 }
 
 .news li:last-child {
