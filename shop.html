@@ -36,7 +36,7 @@
             <h1 class="logo">
                 <a href="./index.html">
                     <img class="logo-w" src="./images/logo_white.png" alt="morning glory">
-                    <img class="logo-b" src="./images/logo_black.png" alt="">
+                    <img class="logo-b" src="./images/logo_black.png" alt="morning glory" aria-hidden="true">
                 </a>
             </h1>
 
@@ -286,6 +286,23 @@
             </div>
         </section>
 
+        <!-- 혜택 띠 배너 (상단 배너의 '쿠폰 받기'가 여기로 옴) -->
+        <section class="benefit" id="coupon">
+            <div class="wrap">
+                <div class="bn-txt">
+                    <p class="cap">WELCOME BENEFIT</p>
+                    <p class="bn-tit">신규 가입하면 첫 주문 <b>10% 할인 쿠폰</b></p>
+                </div>
+                <ul class="bn-list">
+                    <li><i data-lucide="ticket-percent"></i>첫 주문 10% 할인</li>
+                    <li><i data-lucide="truck"></i>30,000원 이상 무료배송</li>
+                </ul>
+                <button class="btn bn-btn" type="button">쿠폰 받기</button>
+            </div>
+            <!-- 태블릿부터 오른쪽 빈자리에 쿠폰 그림 (꾸밈용이라 alt 비움) -->
+            <img class="bn-cut" src="./images/products/cut/coupon.png" alt="회원가입 첫 주문 10% 할인 쿠폰">
+        </section>
+
         <!-- 전체 상품 -->
         <section class="sec alt" id="list">
             <div class="wrap">
@@ -308,7 +325,7 @@
                         <p class="count">총 <b>16</b>개</p>
                         <select class="sort" aria-label="정렬">
                             <option value="rank">인기순</option>
-                            <option value="date">신상품순</option>
+                            <option value="date" selected>신상품순</option>
                             <option value="low">낮은 가격순</option>
                             <option value="high">높은 가격순</option>
                         </select>

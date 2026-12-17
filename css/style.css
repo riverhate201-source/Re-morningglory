@@ -1598,6 +1598,86 @@
     display: none;
 }
 
+/* ---------------------------------------------------------
+   S4-1. 혜택 띠 배너 (BEST와 전체 상품 사이)
+   --------------------------------------------------------- */
+.benefit {
+    position: relative;
+    /* 쿠폰 그림 위치 기준 */
+    overflow: hidden;
+    padding-block: 40px;
+    background: var(--pri);
+    color: #fff;
+}
+
+/* 쿠폰 그림: 데스크톱은 한 줄이 꽉 차서 숨기고, 860px 이하에서만 오른쪽 아래에 */
+.bn-cut {
+    display: none;
+}
+
+.benefit .wrap {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.bn-txt .cap {
+    margin-bottom: 8px;
+    color: #C7D2EC;
+}
+
+.bn-tit {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.bn-tit b {
+    color: var(--pt);
+    /* 혜택 부분만 Point */
+    white-space: nowrap;
+    /* '10% 할인 쿠폰'이 중간에서 끊기지 않게 */
+}
+
+.bn-list {
+    display: flex;
+    gap: 24px;
+    margin-left: auto;
+    /* 오른쪽으로 밀어서 버튼 옆에 */
+    font-size: 14px;
+    color: #C7D2EC;
+}
+
+.bn-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bn-list svg {
+    width: 20px;
+    height: 20px;
+    color: var(--pt);
+}
+
+/* 네이비 위 버튼: 흰 테두리, 호버·받은 뒤에는 Point */
+.bn-btn {
+    flex-shrink: 0;
+    border-color: #fff;
+    color: #fff;
+}
+
+.bn-btn:hover,
+.bn-btn.done {
+    background: var(--pt);
+    border-color: var(--pt);
+    color: var(--pri);
+}
+
+.bn-btn.done {
+    pointer-events: none;
+    /* 받은 뒤에는 다시 누를 수 없게 */
+}
 
 /* ---------------------------------------------------------
    S5. 구매 안내
@@ -1968,6 +2048,36 @@
 
     .shop-info {
         grid-template-columns: 1fr;
+    }
+
+    /* 혜택 띠: 세로로 쌓기 */
+    .benefit .wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .bn-list {
+        flex-direction: column;
+        gap: 8px;
+        margin-left: 0;
+    }
+
+    .bn-tit {
+        font-size: 20px;
+    }
+
+    .bn-cut {
+        display: block;
+        position: absolute;
+        right: var(--gut);
+        bottom: 40px;
+        /* 쿠폰 받기 버튼 아래 끝과 맞춤 */
+        width: clamp(140px, 36vw, 280px);
+        height: auto;
+        filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .3));
+        pointer-events: none;
+        /* 그림이 버튼 클릭을 막지 않게 */
     }
 
     .toolbar {

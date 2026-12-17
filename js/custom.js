@@ -509,7 +509,7 @@ if (allList.length) {
     const searchForm = document.querySelectorAll('.search');
 
     const PAGE = 8;   // 한 번에 보여줄 개수
-    const state = { cat: 'all', sort: 'rank', q: '', limit: PAGE };
+    const state = { cat: 'all', sort: 'date', q: '', limit: PAGE };   // 기본은 신상품순 (위 BEST와 겹치지 않게)
 
     // 주소에 ?cat=note 가 있으면 그 카테고리로 시작 (메인 타일, GNB에서 들어올 때)
     const urlCat = new URLSearchParams(location.search).get('cat');
@@ -667,7 +667,7 @@ if (sres.length) {
 
             const img = document.createElement('img');
             img.src = './images/products/' + id + '.jpg';
-            img.alt = '';
+            img.alt = p.name;
 
             // 상품명에서 검색어와 같은 부분만 굵게
             const nm = document.createElement('span');
@@ -750,7 +750,7 @@ if (cartPanel.length) {
             const li = document.createElement('li');
             li.dataset.id = id;
             li.innerHTML =
-                '<img src="' + it.img + '" alt="">' +
+                                '<img src="' + it.img + '" alt="' + it.name + '">' +
                 '<div><p class="nm">' + it.name + '</p><p class="pr">' + won(it.price * it.qty) + '원</p></div>' +
                 '<div class="qty">' +
                 '<button type="button" class="minus" aria-label="수량 빼기"><i data-lucide="minus"></i></button>' +
@@ -936,7 +936,17 @@ if (promoEl.length && window.Swiper) {
 
 }
 
+/* ---------------------------------------------------------
+   11-1. 쇼핑몰: 혜택 띠 '쿠폰 받기' (포트폴리오용, 실제 발급은 안 함)
+   --------------------------------------------------------- */
+const bnBtn = document.querySelectorAll('.bn-btn');
 
+if (bnBtn.length) {
+    bnBtn[0].addEventListener('click', function () {
+        bnBtn[0].textContent = '쿠폰 받았어요';
+        bnBtn[0].classList.add('done');
+    });
+}
 
 /* ---------------------------------------------------------
    12. 결제 페이지 (order.html)
@@ -984,7 +994,7 @@ if (orderFormEl.length) {
             const li = document.createElement('li');
             li.dataset.id = id;
             li.innerHTML =
-                '<img src="' + it.img + '" alt="">' +
+                                '<img src="' + it.img + '" alt="' + it.name + '">' +
                 '<div><p class="nm">' + it.name + '</p><p class="cap">' + won(it.price) + '원</p></div>' +
                 '<div class="qty">' +
                 '<button type="button" class="minus" aria-label="수량 빼기"><i data-lucide="minus"></i></button>' +
