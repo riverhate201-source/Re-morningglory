@@ -49,6 +49,9 @@
 .hero {
     position: relative;
     height: 100vh;
+    /* svh를 모르는 옛 브라우저용 */
+    height: 100svh;
+    /* 휴대폰: 주소창·도구 막대가 보이는 상태의 화면 높이에 딱 맞춤 */
     min-height: 560px;
     overflow: hidden;
     background: #222;
@@ -391,8 +394,8 @@
 }
 
 .brand .img .bgimg {
-    background-position: 82% 50%;
-    /* 펜 끝이 보이게 */
+    background-position: center;
+    /* 사진 가운데 기준으로 채움 */
 }
 
 .brand h2 {
@@ -651,6 +654,11 @@
     overflow: hidden;
 }
 
+/* 바다 사진 채도를 살짝 낮춰서 프로모션 배너처럼 튀지 않게 */
+.cause .bg-dokdo {
+    filter: saturate(.85);
+}
+
 .cause .prdt {
     position: absolute;
     right: 24px;
@@ -724,9 +732,77 @@
     margin-top: 14px;
 }
 
-.news .ph {
-    height: 152px;
-    margin-top: 24px;
+/* 고객 제안 폼: 옆 목록 두 칸과 높이가 비슷하게 (아이디어 → 이메일 + 보내기 한 줄) */
+.idea {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.idea-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.idea-row {
+    display: flex;
+    gap: 8px;
+}
+
+.idea-row .idea-field {
+    flex: 1;
+    min-width: 0;
+    /* 좁아져도 입력칸이 줄어들 수 있게 */
+}
+
+.idea input,
+.idea textarea {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    font: inherit;
+    color: var(--ink);
+    transition: border-color .2s;
+}
+
+.idea input {
+    height: 48px;
+    padding: 0 16px;
+}
+
+.idea textarea {
+    min-height: 112px;
+    /* 폼 끝이 옆 목록 마지막 글자 끝과 맞도록 */
+    padding: 12px 16px;
+    resize: vertical;
+    /* 세로로만 늘릴 수 있게 */
+}
+
+.idea input:focus,
+.idea textarea:focus {
+    outline: none;
+    border-color: var(--pri);
+}
+
+/* 비어 있거나 형식이 틀리면 빨간 테두리 (JS가 .invalid를 붙임, 포커스 중에도 유지) */
+.idea .invalid,
+.idea .invalid:focus {
+    border-color: var(--sale);
+}
+
+.idea .btn {
+    flex-shrink: 0;
+    min-width: 104px;
+}
+
+.idea-msg {
+    font-size: 13px;
+    color: var(--mute);
+}
+
+.idea-msg.err {
+    color: var(--sale);
 }
 
 
@@ -748,12 +824,13 @@
     min-height: 200px;
     padding: 24px;
     overflow: hidden;
-    background: var(--pri);
+    background: #17304F;
+    /* 쇼핑몰 배너와 같은 깊은 네이비 */
     color: #fff;
 }
 
 .strip a .bgimg {
-    opacity: .5;
+    opacity: .35;
     mix-blend-mode: luminosity;
     /* 사진 색을 빼고 밝기만 남겨 네이비 톤으로 */
     transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .3s;
@@ -764,7 +841,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(160deg, rgba(27, 54, 93, .9), rgba(27, 54, 93, .25));
+    background: linear-gradient(160deg, rgba(23, 48, 79, .85), rgba(23, 48, 79, .3));
 }
 
 .strip a>*:not(.bgimg) {
@@ -786,7 +863,7 @@
 
 .strip a:hover .bgimg {
     transform: scale(1.06);
-    opacity: .7;
+    opacity: .5;
 }
 
 .strip a:hover svg {
@@ -947,60 +1024,189 @@
 
 
 /* ---------------------------------------------------------
-   S1. 홍보 슬라이드 (타이틀 오른쪽)
+   S1. 상단 배너
+   왼쪽: 네이비 위에 타이틀 + 검색 (고정)
+   오른쪽: 사진 슬라이드 (페이드로 바뀜, 왼쪽은 네이비가 덮음)
    --------------------------------------------------------- */
-/* 타이틀(왼쪽) + 홍보 슬라이드(오른쪽) */
-.sub-top .wrap {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 24px;
+
+
+/* 쇼핑몰 헤더: 하위 메뉴 패널은 항상 흰색 + 네이비 글자
+   (헤더가 투명으로 돌아가는 동안에도 패널이 흰색 그대로 같이 사라지게) */
+.dark-top .gnb .mbg {
+    height: calc(var(--hd) + 280px);
+    background: var(--bg);
+    border-bottom: 1px solid #ddd;
+}
+
+.dark-top .gnb .sub {
+    color: var(--ink);
+    text-shadow: none;
+}
+
+.dark-top .gnb .sub a:hover,
+.dark-top .gnb .sub a:focus-visible {
+    background: var(--sec);
+    color: var(--pri);
+}
+
+/* 헤더 배경이 바뀌는 시간(.3초)과 맞춰서 함께 나타나고 사라지게 */
+.dark-top .gnb .sub,
+.dark-top .gnb .mbg {
+    transition-duration: .3s;
+}
+
+/* 헤더가 투명하게 배너 위에 얹히므로 본문을 내리지 않음 (shop.html body에 dark-top) */
+.dark-top main {
+    padding-top: 0;
+}
+
+.shop .sub-top {
+    position: relative;
+    z-index: 5;
+    /* 검색 미리보기 창이 아래 섹션 위로 올라오게 */
+    display: flex;
     align-items: center;
+    min-height: calc(clamp(480px, 32vw, 620px) + var(--hd));
+    padding: calc(var(--hd) + 40px) 0 88px;
+    /* 위 40 / 아래 88: 글자 묶음을 24px 위로 (바닥의 점과 겹쳐 보이지 않게) */
+    background: #101B2E;
+    /* 사진과 이어지는 깊은 네이비 */
+    color: #fff;
+}
+
+/* 글자 층: 사진 위에 올라가되, 빈 곳을 누르면 아래 사진(링크)이 눌리게 */
+.shop .sub-top>.wrap {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    pointer-events: none;
 }
 
 .sub-txt {
-    grid-column: 1 / span 6;
+    max-width: 640px;
+    pointer-events: auto;
+    /* 검색창·링크는 눌리게 */
 }
 
+.shop .sub-top .loc {
+    color: #C7D2EC;
+}
+
+.shop .sub-top h2 {
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.shop .sub-top h2 .lt {
+    font-weight: 200;
+    /* 굵기 대비: Official은 가늘게, Store는 굵게 */
+}
+
+.shop .sub-top .desc {
+    color: #C7D2EC;
+}
+
+/* 검색창: 네이비 위의 반투명 유리 */
+.shop .search {
+    height: 56px;
+    border: 1px solid rgba(255, 255, 255, .24);
+    background: rgba(255, 255, 255, .06);
+    color: #fff;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.shop .search input {
+    color: #fff;
+}
+
+.shop .search input::placeholder {
+    color: rgba(255, 255, 255, .5);
+}
+
+/* 미리보기 창은 흰 박스라 글자색을 다시 네이비로, 테두리 1px에 맞춰 양끝 맞춤 */
+.shop .sres {
+    left: -1px;
+    right: -1px;
+    color: var(--ink);
+}
+
+/* 사진 슬라이드: 배너 전체에 깔림 */
 .promo {
-    grid-column: 7 / span 6;
-    width: 100%;
-    height: 380px;
-    /* Swiper 페이지네이션 색·크기 (Swiper가 제공하는 변수) */
-    --swiper-pagination-color: var(--pri);
-    --swiper-pagination-bullet-inactive-color: var(--pri);
-    --swiper-pagination-bullet-inactive-opacity: .25;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* 콘텐츠 라인 (1920보다 넓은 화면에서도 글자 라인과 맞춤) */
+    --edge: max(var(--gut), calc((100% - var(--w)) / 2 + var(--gut)));
+    /* Swiper 페이지네이션 색·크기 */
+    --swiper-pagination-color: #fff;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: .35;
     --swiper-pagination-bullet-size: 8px;
     --swiper-pagination-bullet-horizontal-gap: 4px;
 }
 
-/* 슬라이드: 제품 사진을 가운데에 크게
-   위 64px은 동그라미 자리라 비워서 사진을 아래로 내리고,
-   아래 48px은 자세히 보기 줄 */
 .promo-item {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 64px 0 48px;
+    display: block;
+    height: 100%;
+    background: #101B2E;
+}
+
+/* 사진: 오른쪽 62% */
+.promo-item .photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 62%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 왼쪽 네이비가 사진 쪽으로 자연스럽게 번짐 */
+.promo-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(180deg, rgba(16, 27, 46, .6), rgba(16, 27, 46, 0) 200px),
+        /* 위: 투명 헤더 글자가 잘 보이게 */
+        linear-gradient(90deg, #101B2E 38%, rgba(16, 27, 46, .7) 48%, rgba(16, 27, 46, 0) 68%);
+    pointer-events: none;
+}
+
+/* 쿠폰 슬라이드: 사진 대신 쿠폰 누끼 + 은은한 빛 */
+.promo-item.coupon {
+    background:
+        radial-gradient(circle at 72% 50%, rgba(140, 165, 221, .28), transparent 40%),
+        #101B2E;
 }
 
 .promo-item .cut {
+    position: absolute;
+    top: 50%;
+    right: var(--edge);
+    z-index: 2;
     width: auto;
-    height: 100%;
-    max-width: 70%;
-    object-fit: contain;
-    filter: drop-shadow(0 12px 12px rgba(27, 54, 93, .2));
+    max-width: none;
+    height: 56%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 20px 24px rgba(0, 0, 0, .35));
 }
 
-/* 자세히 보기: 평소엔 숨기고, 호버하면 오른쪽 아래(콘텐츠 오른쪽 라인)에 나타남 */
+/* 자세히 보기: 호버하면 오른쪽 아래(콘텐츠 라인)에 나타남 */
 .promo-item .go {
     position: absolute;
-    right: 0;
-    bottom: 0;
+    right: var(--edge);
+    bottom: 32px;
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     height: 32px;
+    color: #fff;
     font-size: 14px;
     font-weight: 600;
     opacity: 0;
@@ -1019,7 +1225,7 @@
     transform: none;
 }
 
-/* 마우스가 없는 기기(휴대폰·태블릿)는 호버가 없으니 항상 보이게 */
+/* 마우스가 없는 기기는 항상 보이게 */
 @media (hover: none) {
     .promo-item .go {
         opacity: 1;
@@ -1027,112 +1233,19 @@
     }
 }
 
-/* 쿠폰 슬라이드: 쿠폰 이미지가 가로로 길어서 폭을 더 넉넉하게 */
-.promo-item.coupon .cut {
-    max-width: 86%;
-}
-
-/* 동그라미: 오른쪽 위 */
+/* 동그라미: 왼쪽 아래 (글자 라인), 자세히 보기와 같은 높이 */
 .promo .swiper-pagination.swiper-pagination-horizontal {
-    top: 8px;
-    bottom: auto;
-    left: auto;
-    right: -4px;
-    /* 점마다 양옆 4px 여백이 있어서 그만큼 당겨 라인에 맞춤 */
+    left: calc(var(--edge) - 4px);
+    /* 점 양옆 4px 여백만큼 당겨 라인에 맞춤 */
+    right: auto;
+    bottom: 44px;
+    z-index: 4;
     width: auto;
     line-height: 0;
 }
 
 .promo .swiper-pagination-bullet {
     transition: opacity .3s;
-}
-
-/* 쇼핑몰 상단: 네이비 톤 + 모눈종이 패턴 + 제품 조명 */
-.dark-top main {
-    padding-top: 0;
-    /* 헤더가 투명하게 위에 얹히므로 내리지 않음 */
-}
-
-.shop .sub-top {
-    padding: 64px 0;
-    /* 헤더 아래부터 시작하므로 위아래 64px 같게 */
-    /* 헤더 높이 + 위아래 64px 같게 */
-    background:
-        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 24px 24px,
-        linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 24px 24px,
-        linear-gradient(180deg, #13284a, var(--pri));
-    color: #fff;
-}
-
-.shop .sub-top .loc {
-    color: #C7D2EC;
-}
-
-.shop .sub-top h2 {
-    font-size: clamp(36px, 4vw, 56px);
-    font-weight: 700;
-    letter-spacing: -.02em;
-}
-
-.shop .sub-top h2 .lt {
-    font-weight: 200;
-    /* 굵기 대비: Official은 가늘게, Store는 굵게 */
-    color: var(--pt);
-}
-
-.shop .sub-top .desc {
-    color: #C7D2EC;
-}
-
-.shop .search {
-    height: 56px;
-    border-color: transparent;
-    color: var(--ink);
-    /* 상단의 흰 글자색을 물려받지 않게 (돋보기 아이콘이 보이도록) */
-}
-
-/* 네이비 위라서 동그라미·자세히 보기를 흰색으로 */
-.shop .promo {
-    --swiper-pagination-color: #fff;
-    --swiper-pagination-bullet-inactive-color: #fff;
-    --swiper-pagination-bullet-inactive-opacity: .35;
-}
-
-.shop .promo-item .cut {
-    position: relative;
-    z-index: 1;
-    /* 조명보다 위에 */
-    filter: drop-shadow(0 20px 24px rgba(0, 0, 0, .35));
-}
-
-/* 제품 뒤 조명: 둥근 빛 */
-.shop .promo-item::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: min(360px, 80%);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(140, 165, 221, .45), rgba(140, 165, 221, .08) 60%, transparent 70%);
-    transform: translate(-50%, -46%);
-}
-
-/* 제품 아래 바닥 그림자 */
-.shop .promo-item::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 32px;
-    width: min(320px, 70%);
-    height: 24px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(0, 0, 0, .35), transparent 70%);
-    transform: translateX(-50%);
-}
-
-.shop .promo-item .go {
-    color: #fff;
 }
 
 
@@ -1289,7 +1402,6 @@
 .tabs button {
     height: 40px;
     padding: 0 16px;
-    border: 1.5px solid var(--line);
     border-radius: 20px;
     background: var(--bg);
     font-size: 14px;
@@ -1310,6 +1422,7 @@
 .opt {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 16px;
     font-size: 14px;
 }
@@ -1321,7 +1434,7 @@
 .sort {
     height: 40px;
     padding: 0 32px 0 12px;
-    border: 1.5px solid var(--line);
+    border: 1px solid var(--line);
     background: var(--bg);
     font: inherit;
     color: var(--ink);
@@ -1448,15 +1561,26 @@
     width: 100%;
     height: 40px;
     margin-top: 16px;
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--line);
+    /* 평소엔 연한 Point 테두리: 카드가 많아도 선이 덜 복잡하게 */
     font-size: 14px;
-    transition: background .2s, color .2s;
+    transition: background .2s, color .2s, border-color .2s;
 }
 
-.prd .add:hover,
+/* 담았어요 (JS가 1.2초 동안 .done을 붙임) */
 .prd .add.done {
     background: var(--pri);
+    border-color: var(--pri);
     color: #fff;
+}
+
+/* 호버는 마우스 있는 기기만 (휴대폰은 탭한 뒤에도 :hover가 남아서 진한 채로 보임) */
+@media (hover: hover) {
+    .prd .add:hover {
+        background: var(--pri);
+        border-color: var(--pri);
+        color: #fff;
+    }
 }
 
 .no-result {
@@ -1566,11 +1690,33 @@
     color: var(--pri);
 }
 
-/* 네이비 바 위의 주문하기: 호버하면 흰색 */
+/* 네이비 바 위의 주문하기: 배경 없이 흰 글씨 볼드 + 화살표, 호버하면 Point 색 */
+.cartbar .btn.wh {
+    gap: 4px;
+    min-width: 0;
+    padding: 0 12px;
+    background: transparent;
+    border-color: transparent;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.cartbar .btn.wh svg {
+    width: 16px;
+    height: 16px;
+    transition: transform .2s;
+}
+
 .cartbar .btn.wh:hover {
-    background: #fff;
-    border-color: #fff;
-    color: var(--pri);
+    background: transparent;
+    border-color: transparent;
+    color: var(--pt);
+}
+
+.cartbar .btn.wh:hover svg {
+    transform: translateX(4px);
+    /* 화살표가 살짝 앞으로 */
 }
 
 /* 담았을 때 개수가 톡 튀는 효과 */
@@ -1764,18 +1910,25 @@
 
 @media (max-width: 860px) {
 
-    .sub-txt,
-    .promo {
-        grid-column: 1 / -1;
-    }
-
     /* 860px 이하: 모바일과 같은 배치 */
     .sub-top {
         padding-block: 40px;
     }
 
+    .dark-top .sub-top {
+        padding-top: calc(var(--hd) + 40px);
+    }
+
+    /* 쇼핑몰 배너: 글자 → 그 아래에 사진 */
     .shop .sub-top {
-        padding: 40px 0;
+        display: block;
+        min-height: 0;
+        padding: calc(var(--hd) + 40px) 0 0;
+    }
+
+    /* 글자 묶음이 양옆 라인까지 꽉 차게: 폭 제한(640px) 풀기 */
+    .sub-txt {
+        max-width: none;
     }
 
     .search {
@@ -1784,21 +1937,33 @@
     }
 
     .promo {
+        position: relative;
+        inset: auto;
         height: 320px;
+        margin-top: 32px;
     }
 
-    /* 동그라미가 아래로 가니 위 여백은 줄이고 사진을 아래쪽에 */
-    .promo-item {
-        padding: 24px 0 48px;
+    .promo-item .photo {
+        width: 100%;
     }
 
-    /* 동그라미: 왼쪽 아래 (오른쪽 아래 자세히 보기와 같은 줄) */
+    /* 위쪽은 글자 쪽 네이비가 사진으로 번지고, 아래는 살짝 어둡게 (흰 점이 잘 보이게) */
+    .promo-item::before {
+        background: linear-gradient(180deg, #101B2E, rgba(16, 27, 46, 0) 45%, rgba(16, 27, 46, 0) 70%, rgba(16, 27, 46, .6));
+    }
+
+    .promo-item .cut {
+        right: 50%;
+        height: 64%;
+        transform: translate(50%, -50%);
+    }
+
     .promo .swiper-pagination.swiper-pagination-horizontal {
-        top: auto;
+        bottom: 24px;
+    }
+
+    .promo-item .go {
         bottom: 12px;
-        left: -4px;
-        /* 점 양옆 4px 여백만큼 당겨 왼쪽 라인에 맞춤 */
-        right: auto;
     }
 
     .shop-info {
@@ -1806,7 +1971,8 @@
     }
 
     .toolbar {
-        align-items: flex-start;
+        align-items: stretch;
+        /* 탭 줄·정렬 줄이 한 줄을 꽉 채우게 (정렬 줄 양쪽 정렬이 먹도록) */
         flex-direction: column;
     }
 }
@@ -1814,28 +1980,13 @@
 @media (max-width: 640px) {
 
     .promo {
-        height: 280px;
+        height: 240px;
     }
 
-    /* 탭: 줄바꿈 대신 옆으로 넘기기 */
-    .toolbar {
-        align-items: stretch;
-    }
-
+    /* 탭: 2칸씩 두 줄, 양옆 라인에 꽉 맞춤 (한 줄에 다 안 들어가서 잘리지 않게) */
     .tabs {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        margin-inline: calc(var(--gut) * -1);
-        padding-inline: var(--gut);
-        scrollbar-width: none;
-    }
-
-    .tabs::-webkit-scrollbar {
-        display: none;
-    }
-
-    .tabs button {
-        flex-shrink: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
     }
 
     .prd-list {
@@ -1892,7 +2043,7 @@
     align-items: center;
     gap: 12px;
     font-size: 14px;
-    color: var(--mute);
+    color: #C7D2EC;
 }
 
 .steps li {
@@ -1907,36 +2058,39 @@
     width: 24px;
     height: 1px;
     margin-right: 4px;
-    background: var(--line);
+    background: rgba(255, 255, 255, .3);
 }
 
+/* 아직 안 한 단계: 흰 테두리만 */
 .steps span {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 28px;
     height: 28px;
-    border: 1.5px solid var(--line);
+    border: 1.5px solid rgba(255, 255, 255, .4);
     border-radius: 50%;
     font-size: 12px;
     font-weight: 700;
 }
 
+/* 끝난 단계: Point */
 .steps .done span {
     background: var(--pt);
     border-color: var(--pt);
     color: var(--pri);
 }
 
+/* 지금 단계: 흰색으로 가장 또렷하게 */
 .steps .on {
-    color: var(--pri);
+    color: #fff;
     font-weight: 700;
 }
 
 .steps .on span {
-    background: var(--pri);
-    border-color: var(--pri);
-    color: #fff;
+    background: #fff;
+    border-color: #fff;
+    color: var(--pri);
 }
 
 
@@ -2088,7 +2242,9 @@
     min-width: 0;
 }
 
-.zip-btn {
+/* 주소 찾기 버튼: 옆 입력칸과 같은 높이
+   (.btn.sm의 40px보다 우선하도록 .addr를 붙여 클래스 두 개로) */
+.addr .zip-btn {
     height: 48px;
 }
 

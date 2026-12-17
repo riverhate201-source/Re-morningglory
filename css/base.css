@@ -9,7 +9,7 @@
    2. 헤더 (GNB, 햄버거, 전체 메뉴, 아코디언)
    3. 서브 페이지 공통 (헤더 장바구니, 타이틀, 브레드크럼)
    4. 푸터
-   5. 스펙 보기 (개발용)
+   5. 맨 위로 버튼
    6. 공통 반응형
    7. 동작 줄이기
    ========================================================= */
@@ -118,6 +118,17 @@ h2 {
     color: var(--mute);
 }
 
+/* 화면에는 안 보이고 스크린리더만 읽는 글자 (입력칸 이름표 등) */
+.blind {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
 /* 버튼: 크기 고정 (텍스트가 길 때만 늘어남) */
 .btn {
     display: inline-flex;
@@ -184,6 +195,10 @@ h2 {
 
 .bg-mv03 {
     background-image: url(../images/mainvisual03.jpg);
+}
+
+.bg-brand {
+    background-image: url(../images/brand01.jpg);
 }
 
 .bg-dokdo {
@@ -284,16 +299,28 @@ h2 {
     /* reset.css의 max-width:100% 때문에 가로만 줄어드는 것 방지 */
 }
 
+/* 흰 로고·검정 로고를 겹쳐 두고 투명도로 바꿈 (헤더 색과 같이 부드럽게) */
+.header .logo a {
+    position: relative;
+}
+
+.header .logo img {
+    transition: opacity .3s;
+}
+
 .header .logo-b {
-    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
 }
 
 .header.solid .logo-w {
-    display: none;
+    opacity: 0;
 }
 
 .header.solid .logo-b {
-    display: block;
+    opacity: 1;
 }
 
 /* GNB: 대메뉴를 같은 폭의 칸으로 나눠 하위 메뉴끼리 안 부딪힘 */
@@ -342,7 +369,8 @@ h2 {
 }
 
 .gnb>ul>li:hover>a::after,
-.gnb>ul>li:focus-within>a::after {
+.gnb>ul>li:focus-within>a::after,
+.gnb>ul>li>a[aria-current="page"]::after {
     transform: translateX(-50%) scaleX(1);
 }
 
@@ -515,12 +543,19 @@ h2 {
     padding: 24px var(--gut) 48px;
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-width: none;
+    /* 메뉴 안 스크롤바 숨김 (스크롤은 그대로 됨) */
     background: var(--bg);
     color: var(--ink);
     opacity: 0;
     transform: translateY(-16px);
     visibility: hidden;
     transition: opacity .3s, transform .3s, visibility .3s;
+}
+
+/* 사파리·예전 크롬용 스크롤바 숨김 */
+.drawer::-webkit-scrollbar {
+    display: none;
 }
 
 /* 열림: 헤더 아래 화면 전체를 덮으며 살짝 내려옴 */
@@ -647,10 +682,20 @@ h2 {
     display: none;
 }
 
-/* 페이지 타이틀: 위아래 패딩 동일 */
+/* 페이지 타이틀: 메인·쇼핑몰 배너와 같은 깊은 네이비 */
 .sub-top {
     padding-block: 64px;
-    background: var(--bg2);
+    background: var(--pri);
+    color: #fff;
+}
+
+/* 투명 헤더 페이지(.dark-top)는 헤더가 위에 얹히므로 헤더 높이만큼 더 띄움 */
+.dark-top .sub-top {
+    padding-top: calc(var(--hd) + 64px);
+}
+
+.sub-top .loc {
+    color: #C7D2EC;
 }
 
 .loc {
@@ -669,128 +714,242 @@ h2 {
 
 .sub-top .desc {
     margin-top: 8px;
-    color: var(--mute);
+    color: #C7D2EC;
 }
 
 
 /* ---------------------------------------------------------
    4. 푸터
+   위: 로고 + SNS / 가운데: 약관 메뉴 + 패밀리 사이트 / 아래: 사업자 정보 + 고객센터
    --------------------------------------------------------- */
 .footer {
     position: relative;
-    padding-block: var(--pad);
+    padding-block: 72px;
     background: var(--pri);
+    color: #C7D2EC;
+    font-size: 13px;
+}
+
+/* 줄 사이 구분선 */
+.ft-top,
+.ft-mid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+
+.ft-top {
+    padding-bottom: 32px;
+}
+
+.ft-mid {
+    padding-block: 24px;
+}
+
+/* SNS: 동그란 테두리 아이콘 */
+.ft-sns {
+    display: flex;
+    gap: 8px;
+}
+
+.ft-sns a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, .24);
+    border-radius: 50%;
+    color: #fff;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+.ft-sns a:hover,
+.ft-sns a:focus-visible {
+    background: var(--pt);
+    border-color: var(--pt);
+    color: var(--pri);
+}
+
+.ft-sns svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* X 로고는 꽉 찬 모양이라 같은 크기면 더 커 보여서 살짝 줄임 */
+.ft-sns .ic-x {
+    width: 15px;
+    height: 15px;
+}
+
+/* 약관 메뉴: 개인정보처리방침만 흰색 굵게 (법적으로 눈에 띄게 하는 게 실무 관례) */
+.ft-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    font-size: 14px;
+}
+
+.ft-menu a {
+    transition: color .2s;
+}
+
+.ft-menu a:hover {
     color: #fff;
 }
 
-.footer .cols {
+.ft-menu b {
+    color: #fff;
+    font-weight: 700;
+}
+
+/* 패밀리 사이트 셀렉트 */
+.ft-family select {
+    min-width: 200px;
+    padding: 9px 40px 9px 16px;
+    /* 위아래 9 + 글줄 20 + 테두리 2 = 40px, 글자가 정확히 가운데 */
+    border: 1px solid rgba(255, 255, 255, .24);
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C7D2EC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+    color: #fff;
+    font: inherit;
+    line-height: 20px;
+    /* font: inherit 뒤에 와야 덮어써지지 않음 */
+    appearance: none;
+    /* 기본 화살표 숨기고 위의 Lucide 화살표로 */
+    cursor: pointer;
+}
+
+.ft-family select option {
+    color: var(--ink);
+    /* 펼친 목록은 흰 바탕이라 글자를 네이비로 */
+}
+
+.ft-family select:focus-visible {
+    outline: 2px solid var(--pt);
+    outline-offset: 2px;
+}
+
+/* 사업자 정보 + 고객센터 */
+.ft-bottom {
     display: flex;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 32px;
-    font-size: 13px;
+    gap: 48px;
+    padding-top: 32px;
+    line-height: 1.8;
+}
+
+.ft-info {
+    font-style: normal;
+    /* address 기본 기울임 없애기 */
+}
+
+/* 항목 사이 세로 구분선 */
+.ft-info span::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 10px;
+    margin: 0 12px;
+    background: rgba(255, 255, 255, .24);
+}
+
+.ft-info .copy {
+    margin-top: 16px;
+    color: rgba(199, 210, 236, .64);
+}
+
+.ft-cs {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.ft-cs .cap {
     color: #C7D2EC;
 }
 
-.footer .logo {
-    display: inline-block;
-    margin-bottom: 12px;
+.ft-cs .tel {
+    display: block;
+    margin: 4px 0 8px;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: .02em;
 }
 
 
 /* ---------------------------------------------------------
-   5. 스펙 보기 (개발용: 패딩 가이드 + 12칼럼)
-   배포할 때는 이 블록과 index.html의 .tog 버튼을 지우면 됨
+   5. 맨 위로 버튼
+   스크롤을 내리면 오른쪽 아래에 나타남 (JS가 .on을 붙임)
    --------------------------------------------------------- */
-.spec {
-    display: none;
-}
-
-body.spec-on .sec,
-body.spec-on .footer {
-    outline: 1px dashed var(--pri);
-    outline-offset: -1px;
-}
-
-body.spec-on .sec::before,
-body.spec-on .sec::after,
-body.spec-on .footer::before,
-body.spec-on .footer::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    z-index: 5;
-    height: var(--pad);
-    background: var(--guide);
-    pointer-events: none;
-}
-
-body.spec-on .sec::before,
-body.spec-on .footer::before {
-    top: 0;
-}
-
-body.spec-on .sec::after,
-body.spec-on .footer::after {
-    bottom: 0;
-}
-
-body.spec-on .spec {
-    position: absolute;
-    left: 8px;
-    top: calc(var(--pad) / 2 - 12px);
-    z-index: 6;
-    display: block;
-    padding: 2px 8px;
-    background: var(--pri);
-    color: #fff;
-    font-size: 11px;
-    border-radius: 2px;
-}
-
-.tog {
+.top-btn {
     position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 60;
-    padding: 10px 16px;
-    background: var(--pri);
+    right: 24px;
+    /* 콘텐츠 라인보다 화면 끝 쪽으로 */
+    bottom: 24px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: rgba(27, 54, 93, .72);
+    /* Primary(#1B365D) 72%: 뒤가 살짝 비침 */
+    -webkit-backdrop-filter: blur(8px);
+    /* 비치는 뒤를 흐리게 (사파리) */
+    backdrop-filter: blur(8px);
     color: #fff;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1;
-    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(10, 20, 38, .2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: opacity .3s, visibility .3s, transform .3s cubic-bezier(.22, 1, .36, 1),
+        background .2s, color .2s, bottom .3s cubic-bezier(.22, 1, .36, 1);
+}
+
+.top-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* 나타남 */
+.top-btn.on {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+/* 호버: 이미 네이비라서 Point로 (마우스 있는 기기만, 휴대폰에서 색이 남지 않게) */
+@media (hover: hover) {
+    .top-btn:hover {
+        background: var(--pt);
+        color: var(--pri);
+    }
+}
+
+.top-btn:focus-visible {
+    outline: 2px solid var(--pt);
+    outline-offset: 2px;
+}
+
+/* 쇼핑몰: 하단 장바구니 바가 나타나면 그 위로 (바 아래 24 + 높이 64 + 간격 16) */
+.cartbar.on~.top-btn {
+    bottom: 104px;
+}
+
+/* 메뉴나 장바구니 패널이 열리면 숨김 */
+.menu-on .top-btn,
+.cart-on .top-btn {
+    opacity: 0;
+    visibility: hidden;
 }
 
 
 /* ---------------------------------------------------------
    6. 공통 반응형
    --------------------------------------------------------- */
-@media (min-width: 861px) {
 
-    /* 스펙 보기: 12칼럼 오버레이 (FF0000 10%) */
-    body.spec-on::after {
-        content: "";
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        z-index: 55;
-        width: 100%;
-        max-width: var(--w);
-        padding-inline: var(--gut);
-        transform: translateX(-50%);
-        background: repeating-linear-gradient(90deg,
-                rgba(255, 0, 0, .1) 0,
-                rgba(255, 0, 0, .1) calc((100% - 264px) / 12),
-                transparent calc((100% - 264px) / 12),
-                transparent calc((100% - 264px) / 12 + 24px));
-        background-origin: content-box;
-        background-clip: content-box;
-        pointer-events: none;
-    }
-}
 
 /* 1281px 이상: 전체 메뉴 숨김 */
 @media (min-width: 1281px) {
@@ -815,8 +974,10 @@ body.spec-on .spec {
         /* Safari, 예전 Chrome */
     }
 
+    /* 태블릿부터: GNB, KR|EN, 도매몰·공식 스토어 버튼 숨기고 햄버거만 */
     .gnb,
-    .util .lang {
+    .util .lang,
+    .util .btn {
         display: none;
     }
 
@@ -826,16 +987,53 @@ body.spec-on .spec {
 }
 
 @media (max-width: 860px) {
+
+    /* 푸터: 세로로 쌓기 */
+    .ft-mid,
+    .ft-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ft-bottom {
+        gap: 32px;
+    }
+
+    .ft-family,
+    .ft-family select {
+        width: 100%;
+    }
+
+    .ft-cs {
+        text-align: left;
+    }
+
+    /* 사업자 정보: 항목마다 한 줄씩 (중간에서 끊기지 않게) */
+    .ft-info span {
+        display: block;
+    }
+
+    .ft-info span::before {
+        display: none;
+    }
+
     .sec-head {
         flex-direction: column;
         align-items: flex-start;
     }
 }
 
-/* 640px 이하: 헤더 버튼은 전체 메뉴 안으로 */
+/* 640px 이하: 맨 위로 버튼 위치 */
 @media (max-width: 640px) {
-    .util .btn {
-        display: none;
+
+    .top-btn {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    /* 맨 위로 버튼: 모바일 장바구니 바(아래 12 + 높이 64 + 간격 16) 위로 */
+    .cartbar.on~.top-btn {
+        bottom: 92px;
     }
 }
 

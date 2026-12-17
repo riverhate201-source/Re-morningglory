@@ -15,7 +15,7 @@
    5. 제품 카테고리 슬라이드      ← 메인 전용 (860px 이하)
    6. 스르륵 올라오는 효과
    7. 스크롤 패럴랙스 (data-speed)
-   8. 스펙 보기 (개발용)
+   8. 맨 위로 버튼
    9. 쇼핑몰: 카테고리 / 정렬 / 검색 / 더 보기   ← shop 전용
       9-1. 쇼핑몰: 검색 미리보기                    ← shop 전용
    10. 쇼핑몰: 장바구니                          ← shop 전용
@@ -100,17 +100,25 @@ if (window.Lenis && !reduceMotion) {
 }
 
 /* ---------------------------------------------------------
-   1. 헤더: 10px 이상 스크롤하거나 메뉴가 열리면 .solid
+   1. 헤더
+   - 10px 이상 스크롤하거나 메뉴가 열리면 흰 헤더(.solid)
+   - 서브 페이지(.sub-page)는 처음부터 흰 헤더
+   - 단, 상단이 어두운 페이지(.dark-top: 쇼핑몰)는 스크롤 전엔 투명하고,
+     GNB에 마우스를 올리면 흰 헤더 + 흰 하위 메뉴로 바뀜
    --------------------------------------------------------- */
 const header = document.querySelectorAll('.header');
+const gnb = document.querySelectorAll('.gnb');
+let gnbOpen = false;   // GNB 위에 마우스(또는 키보드 포커스)가 있는지
 
 function updateHeader() {
     if (!header.length) return;
-    // 서브 페이지(.sub-page)는 스크롤과 상관없이 항상 흰 헤더
+    const b = document.body.classList;
+    const closing = gnb.length && gnb[0].classList.contains('closing');
     const solid = window.scrollY > 10
-        || document.body.classList.contains('menu-on')
-        || document.body.classList.contains('sub-page');
-    header[0].classList.toggle('solid', solid);   // ← 이 줄이 빠져 있었어요
+        || b.contains('menu-on')
+        || (b.contains('sub-page') && !b.contains('dark-top'))
+        || (b.contains('dark-top') && gnbOpen && !closing);
+    header[0].classList.toggle('solid', solid);
 }
 
 if (header.length) {
@@ -118,28 +126,41 @@ if (header.length) {
     updateHeader();   // 새로고침했을 때 현재 위치 기준으로 맞춤
 }
 
-
-// 하위 메뉴를 클릭하면 메뉴 닫기
-// (클릭한 링크에 포커스가 남으면 :focus-within 때문에 메뉴가 계속 열려 있음)
-const gnb = document.querySelectorAll('.gnb');
-
 if (gnb.length) {
-    gnb[0].addEventListener('click', function (e) {
+    const nav = gnb[0];
+
+    function setGnb(open) {
+        gnbOpen = open;
+        updateHeader();
+    }
+
+    // 마우스를 올리거나 키보드로 들어오면 열림, 나가면 닫힘
+    nav.addEventListener('mouseenter', function () { setGnb(true); });
+    nav.addEventListener('mouseleave', function () {
+        nav.classList.remove('closing');
+        setGnb(false);
+    });
+    nav.addEventListener('focusin', function () { setGnb(true); });
+    nav.addEventListener('focusout', function (e) {
+        if (!nav.contains(e.relatedTarget)) setGnb(false);   // 메뉴 밖으로 포커스가 나갔을 때만
+    });
+
+    // 하위 메뉴를 클릭하면 메뉴 닫기
+    // (클릭한 링크에 포커스가 남으면 :focus-within 때문에 메뉴가 계속 열려 있음)
+    nav.addEventListener('click', function (e) {
         const link = e.target.closest('a');
         if (!link) return;
-        link.blur();                            // 포커스 빼기
-        gnb[0].classList.add('closing');        // 마우스가 아직 위에 있어도 닫기
+        link.blur();                     // 포커스 빼기
+        nav.classList.add('closing');    // 마우스가 아직 위에 있어도 닫기
+        setGnb(false);
     });
 
-    // 마우스가 메뉴 밖으로 나가거나, 키보드로 다시 움직이면 원래대로
-    gnb[0].addEventListener('mouseleave', function () {
-        gnb[0].classList.remove('closing');
-    });
-    gnb[0].addEventListener('keydown', function () {
-        gnb[0].classList.remove('closing');
+    // 키보드로 다시 움직이면 원래대로
+    nav.addEventListener('keydown', function () {
+        nav.classList.remove('closing');
+        updateHeader();
     });
 }
-
 
 /* ---------------------------------------------------------
    2. 햄버거 메뉴
@@ -365,7 +386,7 @@ if (reveals.length) {
                     io.unobserve(entry.target);   // 한 번 나타나면 끝
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        }, { threshold: 0 });   // 1px이라도 화면에 들어오면 바로 (키 큰 섹션도 빈칸으로 남지 않게)
 
         reveals.forEach(function (el) { io.observe(el); });
     } else {
@@ -412,17 +433,65 @@ if (pxEls.length && !reduceMotion) {
 
 
 /* ---------------------------------------------------------
-   8. 스펙 보기 (개발용, 배포할 때 삭제)
+   8. 맨 위로 버튼
+   400px 넘게 내리면 나타나고, 누르면 맨 위로 부드럽게
    --------------------------------------------------------- */
-const specBtn = document.querySelectorAll('.tog');
+const topBtn = document.querySelectorAll('.top-btn');
 
-if (specBtn.length) {
-    specBtn[0].addEventListener('click', function () {
-        const on = document.body.classList.toggle('spec-on');
-        specBtn[0].setAttribute('aria-pressed', on);
+if (topBtn.length) {
+    const btn = topBtn[0];
+
+    function toggleTop() {
+        btn.classList.toggle('on', window.scrollY > 400);
+    }
+
+    window.addEventListener('scroll', toggleTop, { passive: true });
+    toggleTop();   // 새로고침했을 때 이미 내려와 있으면 바로 보이게
+
+    btn.addEventListener('click', function () {
+        if (lenis) lenis.scrollTo(0);   // Lenis가 켜져 있으면 같은 느낌으로
+        else window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
 }
 
+/* ---------------------------------------------------------
+   8-1. 메인: 고객 제안 폼 (포트폴리오용, 실제 전송은 안 함)
+   --------------------------------------------------------- */
+const ideaForm = document.querySelectorAll('.idea');
+
+if (ideaForm.length) {
+    const form = ideaForm[0];
+    const msg = form.querySelector('.idea-msg');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = form.elements.email;
+        const idea = form.elements.idea;
+        const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());   // ○○@○○.○○ 형식
+        const okIdea = idea.value.trim().length > 0;
+
+        email.classList.toggle('invalid', !okEmail);
+        idea.classList.toggle('invalid', !okIdea);
+        msg.hidden = false;
+
+        if (!okEmail || !okIdea) {
+            // 위에 있는 칸(아이디어)부터 알려주고 그 칸으로 이동
+            msg.textContent = !okIdea ? '아이디어를 입력해 주세요.' : '이메일을 정확히 입력해 주세요.';
+            msg.classList.add('err');
+            (!okIdea ? idea : email).focus();
+            return;
+        }
+
+        msg.textContent = '소중한 제안 고마워요! 검토 후 메일로 알려드릴게요. (포트폴리오용 화면이라 실제로 전송되지는 않아요)';
+        msg.classList.remove('err');
+        form.reset();
+    });
+
+    // 다시 입력하면 빨간 테두리 지우기
+    form.addEventListener('input', function (e) {
+        e.target.classList.remove('invalid');
+    });
+}
 
 /* ---------------------------------------------------------
    9. 쇼핑몰: 카테고리 / 정렬 / 검색 / 더 보기
@@ -526,6 +595,29 @@ if (allList.length) {
             else target[0].scrollIntoView();
         });
     }
+
+    // 쇼핑몰 안에서 카테고리 링크(GNB 하위 메뉴, 전체 메뉴)를 누르면
+    // 새로고침 없이 '전체 상품'으로 내려가서 그 카테고리를 보여줌
+    document.addEventListener('click', function (e) {
+        const link = e.target.closest('a[href*="shop.html?cat="]');
+        if (!link) return;
+        const url = new URL(link.href);
+        if (url.pathname !== location.pathname) return;   // 다른 페이지의 링크면 원래대로 이동
+        e.preventDefault();
+
+        state.cat = url.searchParams.get('cat');
+        state.limit = PAGE;
+        render();
+        history.replaceState(null, '', url.search + url.hash);   // 주소도 바꿔서 새로고침해도 그 카테고리
+
+        const target = document.querySelectorAll('#list');
+        if (!target.length) return;
+        // 전체 메뉴가 닫히면서 스크롤 잠금이 풀린 다음에 이동
+        setTimeout(function () {
+            if (lenis) lenis.scrollTo(target[0]);
+            else target[0].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        }, 0);
+    });
 
     render();
 }
@@ -828,7 +920,9 @@ const promoEl = document.querySelectorAll('.promo');
 if (promoEl.length && window.Swiper) {
     new Swiper('.promo', {
         loop: true,
-        speed: 600,
+        speed: 800,
+        effect: 'fade',
+        fadeEffect: { crossFade: true },   // 사진끼리 겹치며 부드럽게 바뀜
         autoplay: reduceMotion ? false : {
             delay: 4000,
             disableOnInteraction: false,
