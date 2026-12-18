@@ -750,7 +750,7 @@ if (cartPanel.length) {
             const li = document.createElement('li');
             li.dataset.id = id;
             li.innerHTML =
-                                '<img src="' + it.img + '" alt="' + it.name + '">' +
+                '<img src="' + it.img + '" alt="' + it.name + '">' +
                 '<div><p class="nm">' + it.name + '</p><p class="pr">' + won(it.price * it.qty) + '원</p></div>' +
                 '<div class="qty">' +
                 '<button type="button" class="minus" aria-label="수량 빼기"><i data-lucide="minus"></i></button>' +
@@ -963,8 +963,8 @@ if (orderFormEl.length) {
     const done = document.querySelector('.order-done');
     const won = function (n) { return n.toLocaleString('ko-KR'); };
 
-    const FREE = 30000;   // 무료배송 기준 (임시값)
-    const SHIP = 3000;    // 배송비 (임시값)
+    const FREE = 30000;   // 무료배송 기준 ()
+    const SHIP = 3000;    // 배송비 ()
 
     // 주문할 상품 불러오기
     let order = { from: 'direct', items: {} };
@@ -994,7 +994,7 @@ if (orderFormEl.length) {
             const li = document.createElement('li');
             li.dataset.id = id;
             li.innerHTML =
-                                '<img src="' + it.img + '" alt="' + it.name + '">' +
+                '<img src="' + it.img + '" alt="' + it.name + '">' +
                 '<div><p class="nm">' + it.name + '</p><p class="cap">' + won(it.price) + '원</p></div>' +
                 '<div class="qty">' +
                 '<button type="button" class="minus" aria-label="수량 빼기"><i data-lucide="minus"></i></button>' +

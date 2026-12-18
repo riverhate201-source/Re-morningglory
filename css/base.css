@@ -268,7 +268,7 @@ h2 {
 /* 스크롤 후: 흰 배경 + 네이비 글씨 + 보더 #ddd */
 .header.solid {
     background: var(--bg);
-    color: var(--ink);
+    color: #333;
     border-bottom-color: #ddd;
 }
 
@@ -546,7 +546,7 @@ h2 {
     scrollbar-width: none;
     /* 메뉴 안 스크롤바 숨김 (스크롤은 그대로 됨) */
     background: var(--bg);
-    color: var(--ink);
+    color: #333;
     opacity: 0;
     transform: translateY(-16px);
     visibility: hidden;

@@ -1057,7 +1057,7 @@
 }
 
 .dark-top .gnb .sub {
-    color: var(--ink);
+    color: #333;
     text-shadow: none;
 }
 
