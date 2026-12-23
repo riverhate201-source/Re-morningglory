@@ -90,7 +90,7 @@ body {
     justify-content: space-between;
     align-items: flex-end;
     gap: 24px;
-    margin-bottom: 24px;
+    margin-bottom: 48px;
 }
 
 .sec-head p {
@@ -116,6 +116,11 @@ h2 {
 .cap {
     font-size: 12px;
     color: var(--mute);
+}
+
+/* 간격 규칙: 캡션 → 제목 12px (모든 섹션 공통) */
+.cap+h2 {
+    margin-top: 12px;
 }
 
 /* 화면에는 안 보이고 스크린리더만 읽는 글자 (입력칸 이름표 등) */
@@ -1020,6 +1025,7 @@ h2 {
     .sec-head {
         flex-direction: column;
         align-items: flex-start;
+        gap: 16px;
     }
 }
 

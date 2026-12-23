@@ -1089,7 +1089,7 @@ if (orderFormEl.length) {
         done.querySelector('.d-no').textContent = no;
         done.querySelector('.d-name').textContent = form.elements.name.value.trim();
         done.querySelector('.d-pay').textContent = form.elements.pay.value;
-        done.querySelector('.d-total').textContent = won(c.total);
+        done.querySelector('.o-total').textContent = won(c.total);
 
         form.hidden = true;
         done.hidden = false;
@@ -1228,4 +1228,40 @@ if (detailEl.length) {
     }
 
     drawIcons();
+}
+
+/* ---------------------------------------------------------
+   14. 구현한 페이지 안내 (포트폴리오용)
+   지금 페이지를 표시하고, 접은 상태를 기억함 (창을 닫으면 초기화)
+   --------------------------------------------------------- */
+const madeEl = document.querySelectorAll('.made');
+
+if (madeEl.length) {
+    const made = madeEl[0];
+    const madeBtn = made.querySelectorAll('.made-btn');
+    const file = location.pathname.split('/').pop() || 'index.html';
+
+    made.querySelectorAll('.made-list a').forEach(function (a) {
+        if (a.getAttribute('href').includes(file)) a.setAttribute('aria-current', 'page');
+    });
+
+    if (madeBtn.length) {
+        const setMade = function (closed) {
+            made.classList.toggle('closed', closed);
+            madeBtn[0].setAttribute('aria-expanded', String(!closed));
+            madeBtn[0].querySelector('span').textContent = closed ? '보기' : '접기';
+        };
+
+        try {
+            setMade(sessionStorage.getItem('mg-made') === 'closed');
+        } catch (e) { }
+
+        madeBtn[0].addEventListener('click', function () {
+            const closed = !made.classList.contains('closed');
+            setMade(closed);
+            try {
+                sessionStorage.setItem('mg-made', closed ? 'closed' : 'open');
+            } catch (e) { }
+        });
+    }
 }
